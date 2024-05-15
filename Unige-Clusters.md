@@ -13,6 +13,9 @@
     - [How to run jobs on the cluster with interactive terminal sessions](#how-to-run-jobs-on-the-cluster-with-interactive-terminal-sessions)
     - [Remote desktop access on the cluster](#remote-desktop-access-on-the-cluster)
     - [OpenOnDemand (Jupyter notebooks and VS Code)](#openondemand-jupyter-notebooks-and-vs-code)
+  - [Software on the cluster](#software-on-the-cluster)
+    - [Python environments in the cluster](#python-environments-in-the-cluster)
+- [Getting help](#getting-help)
 
 
 # The Unige Clusters: Baobab, Yggdrasil, and Bamboo (WIP)
@@ -218,3 +221,48 @@ A new and experimental feature on the cluster is a service called "OpenOnDemand"
 
 And you can access the service at [the OOD host for Baobab, which is the only cluster that has implemented it.](https://openondemand.baobab.hpc.unige.ch). Note that you will need to log in with your Unige account. Currently this service is in beta testing so you will need to request access on the [HPC community forums](https://hpc-community.unige.ch/t/baobab-openondemand-is-now-available/).
 
+## Software on the cluster
+
+Most software on the cluster is supported through the `module` command. This command allows you to load and unload software packages that are installed on the cluster. You can see a list of all available software packages using the `module avail` command, and you can load a software package using the `module load` command. 
+
+However, with python it is often necessary to use virtual environments if you have many packages you want to use. Skip to the next section for more information on how to use virtual environments.
+
+For the rest of the software on the cluster, many times software will have dependencies that need to be loaded as well. For a given software package, e.g. Pytorch, you can run:
+
+```
+# module spider module spider PyTorch/1.12.1-CUDA-11.7.0
+----------------------------------------------
+  PyTorch: PyTorch/1.12.1-CUDA-11.7.0
+----------------------------------------------
+    Description:
+      Tensors and Dynamic neural networks in Python with strong GPU acceleration. PyTorch is a deep learning framework that puts Python first.
+
+
+    You will need to load all module(s) on any one of the lines below before the "PyTorch/1.12.1-CUDA-11.7.0" module is available to load.
+
+      GCC/11.3.0  OpenMPI/4.1.4
+```
+
+This will show you the dependencies that need to be loaded before you can use PyTorch. You can then load these dependencies using the `module load` command, and then load PyTorch:
+
+```
+$ module load GCC/11.3.0 OpenMPI/4.1.4
+$ module load PyTorch/1.12.1-CUDA-11.7.0
+```
+
+If you run a batch script (see above) you must load these modules within the script itself first before calling any command that requires them. If you want to use PyTorch you would need to have a separate line before `python my_script.py` that loads the PyTorch module.
+
+### Python environments in the cluster
+
+Often a project will require a specific set of python packages that are not easily available on the cluster. In this case you can use a **virtual environment** to install the packages you need. A virtual environment is a self-contained directory that contains a Python installation for a particular version of Python, plus a number of additional packages.
+
+Two options exist for managing a virtual environment: the `virtualenv` command or the `conda` command. Often this boils down to a matter of preference, and my preference is for `conda`. 
+
+TODO: Add a guide on how to use Conda here.
+
+
+# Getting help
+
+Your first place to look for help should be the documentation! The [Unige HPC documentation](https://doc.eresearch.unige.ch/) is very good, and has a lot of information on how to use the cluster. The man pages for the SLURM commands are also very helpful, and can be accessed using the `man` command. 
+
+If you absolutely cannot find an answer in the documentation, you can also ask for help on the [HPC community forums](https://hpc-community.unige.ch/), where you can ask questions and get help from other users of the cluster as well as the admins. Finally, the nuclear option is to email the cluster admins at `hpc@unige.ch`.
