@@ -44,7 +44,7 @@ Once you know how to use a cluster the time it takes to convert an existing scri
 In general a compute cluster can be thought of as a big herd of individual computers. Clusters often have 500+ "Nodes", which are actually rack-based computers something like this:
 
 <div style="text-align: center;">
-<img src="./assets/hpc-cluster-datacenter.jpg" width="400"/>
+<img src="assets/hpc-cluster-datacenter.jpg" width="400"/>
 </div>
 <span class="caption" style="text-align: center;">A typical example of what part of a supercomputer will look like. Each of the red "slices" within a single rack is a single node in the cluster.</span>
 
@@ -94,7 +94,7 @@ So in summary, the cluster consists of a:
 This diagram is taken from the UConn HPC documentation, but it's a good representation of how a cluster works in general:
 
 <div style="text-align: center;">
-<img src="./assets/example_cluster_arch.jpg" width="600"/> 
+<img src="assets/example_cluster_arch.jpg" width="600"/> 
 </div>
 
 ## Running jobs on the cluster
