@@ -1,3 +1,5 @@
+__TOC__
+
 # The Unige Clusters: Baobab, Yggdrasil, and Bamboo (WIP)
 
 The University of Geneva hosts and manages three computing clusters, two of which are (at the time of this writing) available to everyone to use:
