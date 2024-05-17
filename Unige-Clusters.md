@@ -55,7 +55,52 @@ Nodes in a cluster, i.e. individual machines, may not always have the same hardw
 
 Every node in the cluster is **fully interconnected** with all of the other nodes, and they share a **common file system, operating system, and software stack**. This means that you can run a program on any node in the cluster and access the same data and software as you would on any other node.
 
-#### TL;DR
+### The login node
+
+The herd of nodes is managed by the **login node**, which is a special node that should **never be used for computation**. The login node is the only node that you can directly log into, and it is used to submit jobs to the cluster. Accessing any other node will depend on whether you have been allocated a job from the login node.
+
+The login node is shared by all users, and can be accessed from anywhere on the internet. This means that you can submit jobs to the cluster from your laptop even when not at the Uni. The login node is also the only node that has access to the internet, so you can use it to download data or software that you need for your jobs. However, you should **never** run computations on the login node, as this will slow down the login node for everyone else.
+
+### The scheduler
+
+The login nodes hosts a **scheduler** (which also lives on a few other hidden management nodes), which is a program that manages the allocation of jobs to the nodes in the cluster. The scheduler is responsible for making sure that all jobs are run in a fair and efficient manner, and that no single user can monopolize the cluster.
+
+The scheduler will take care of starting your job on the cluster, and will also take care of stopping your job when it is done. The scheduler will also take care of making sure that your job has access to the resources that it needs, and that your job is not interrupted by other jobs. If you request an allocation with 500GB of RAM, for example, it will make sure you have access to a node with that much memory.
+
+All Unige clusters use a program called **SLURM** as the scheduler. You can only interact with SLURM from the command line, and it offers many utilities for managing your jobs.
+
+### Partitions
+
+Within the cluster there are different **partitions** for different types of jobs that you can run. Depending on whether you need only a few CPUs for a very long time, many CPUs for a shorter amount of time, or GPUs you will select different partitions.
+
+Partitions are groups of nodes within the cluster that are tasked with dealing with different types of jobs. Each partition has a separate queue, and when you request a job allocation from the SLURM scheduler your job will be placed in the queue for the partition that you requested. When there are enough available machines for your job to run, the scheduler will start your job on those machines, after the previous jobs in the queue have been allocated.
+
+
+### Storage
+
+The cluster has a **shared file system** that is accessible from all nodes in the cluster. This means that you can store your data on the shared file system and access it from any node in the cluster. The shared file system is also accessible from the login node, so you can use it to store your data and software.
+
+There are several components to the shared file system, but without getting into particulars there are two directories you can rely on no matter what you're doing:
+ - The **home directory** is where you should store your code and scripts. This directory is backed up regularly, and you should only keep up to about 200GB of data here (the cluster admins get ornery otherwise). This can be found at `/home/$USER/` and is the default directory when you log in.
+  - The **scratch directory** is where you should store your large data or intermediate analysis results. This directory is not backed up, and you can store as much data as you want here. This can be found at `/home/$USER/scratch/`.
+
+Because the cluster relies on a **network file system**, it will be slower to access data sometimes than you're used to. This especially happens when you need to access a very large number of small files. More on this later.
+
+### Bringing it all together
+
+So in summary, the cluster consists of a:
+ - Login node, which you can use to submit jobs, download data and software, and manage your files
+ - Scheduler, which manages the allocation of jobs to the nodes in the cluster and takes job requests from the login node
+ - Partitions, which are groups of nodes that are tasked with dealing with different types of jobs and have separate queues
+ - Network file system, which is accessible from all nodes in the cluster and is used to store your data and software
+
+This diagram is taken from the UConn HPC documentation, but it's a good representation of how a cluster works in general:
+
+<div style="text-align: center;">
+<img src="assets/example_cluster_arch.jpg" width="600"/> 
+</div>
+
+### TL;DR
 
 Suppose we request an allocation in the `shared-cpu` partition with three nodes. The arrangement of the cluster machines looks something like this:
 
@@ -100,51 +145,6 @@ B -.-> p2N4
 
 ```
 The user logs in via SSH to the login node and creates a terminal, which has access to the Home and Scratch directories. They request the allocation via the scheduler on the login node (and others). The Scheduler is connected to all the nodes (dotted arrows) and allocates the three nodes for the user (thick lines) from the `shared-cpu` partition, which also has access to the Home/Scratch database.
-
-### The login node
-
-The herd of nodes is managed by the **login node**, which is a special node that should **never be used for computation**. The login node is the only node that you can directly log into, and it is used to submit jobs to the cluster. Accessing any other node will depend on whether you have been allocated a job from the login node.
-
-The login node is shared by all users, and can be accessed from anywhere on the internet. This means that you can submit jobs to the cluster from your laptop even when not at the Uni. The login node is also the only node that has access to the internet, so you can use it to download data or software that you need for your jobs. However, you should **never** run computations on the login node, as this will slow down the login node for everyone else.
-
-### The scheduler
-
-The login nodes hosts a **scheduler** (which also lives on a few other hidden management nodes), which is a program that manages the allocation of jobs to the nodes in the cluster. The scheduler is responsible for making sure that all jobs are run in a fair and efficient manner, and that no single user can monopolize the cluster.
-
-The scheduler will take care of starting your job on the cluster, and will also take care of stopping your job when it is done. The scheduler will also take care of making sure that your job has access to the resources that it needs, and that your job is not interrupted by other jobs.
-
-All Unige clusters use a program called **SLURM** as the scheduler. You can only interact with SLURM from the command line, and it offers many utilities for managing your jobs.
-
-### Partitions
-
-Within the cluster there are different **partitions** for different types of jobs that you can run. Depending on whether you need only a few CPUs for a very long time, many CPUs for a shorter amount of time, or GPUs you will select different partitions.
-
-Partitions are groups of nodes within the cluster that are tasked with dealing with different types of jobs. Each partition has a separate queue, and when you request a job allocation from the SLURM scheduler your job will be placed in the queue for the partition that you requested. When there are enough available machines for your job to run, the scheduler will start your job on those machines, after the previous jobs in the queue have been allocated.
-
-
-### Storage
-
-The cluster has a **shared file system** that is accessible from all nodes in the cluster. This means that you can store your data on the shared file system and access it from any node in the cluster. The shared file system is also accessible from the login node, so you can use it to store your data and software.
-
-There are several components to the shared file system, but without getting into particulars there are two directories you can rely on no matter what you're doing:
- - The **home directory** is where you should store your code and scripts. This directory is backed up regularly, and you should only keep up to about 200GB of data here (the cluster admins get ornery otherwise). This can be found at `/home/$USER/` and is the default directory when you log in.
-  - The **scratch directory** is where you should store your large data or intermediate analysis results. This directory is not backed up, and you can store as much data as you want here. This can be found at `/home/$USER/scratch/`.
-
-Because the cluster relies on a **network file system**, it will be slower to access data sometimes than you're used to. This especially happens when you need to access a very large number of small files. More on this later.
-
-### Bringing it all together
-
-So in summary, the cluster consists of a:
- - Login node, which you can use to submit jobs, download data and software, and manage your files
- - Scheduler, which manages the allocation of jobs to the nodes in the cluster and takes job requests from the login node
- - Partitions, which are groups of nodes that are tasked with dealing with different types of jobs and have separate queues
- - Network file system, which is accessible from all nodes in the cluster and is used to store your data and software
-
-This diagram is taken from the UConn HPC documentation, but it's a good representation of how a cluster works in general:
-
-<div style="text-align: center;">
-<img src="assets/example_cluster_arch.jpg" width="600"/> 
-</div>
 
 ## Running jobs on the cluster
 
