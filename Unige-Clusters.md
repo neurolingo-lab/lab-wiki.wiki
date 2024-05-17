@@ -47,12 +47,59 @@ Once you know how to use a cluster the time it takes to convert an existing scri
 In general a compute cluster can be thought of as a big herd of individual computers. Clusters often have 500+ "Nodes", which are actually rack-based computers something like this:
 
 <p align="center">
-<figure><img src="assets/hpc-cluster-datacenter.jpg" width="400"/><figcaption>A typical example of what part of a supercomputer will look like. Each of the red "slices" within a single rack is a single node in the cluster.</figcaption></figure>
+<figure><img src="assets/hpc-cluster-datacenter.jpg" width="400"/><br><br/><figcaption>A typical example of what part of a supercomputer will look like. Each of the red "slices" within a single rack is a single node in the cluster.</figcaption></figure>
 </p>
 
+<br></br>
 Nodes in a cluster, i.e. individual machines, may not always have the same hardware (number of CPUs, RAM, GPU, etc.) but are all accessible through the cluster system.
 
 Every node in the cluster is **fully interconnected** with all of the other nodes, and they share a **common file system, operating system, and software stack**. This means that you can run a program on any node in the cluster and access the same data and software as you would on any other node.
+
+#### TL;DR
+
+Suppose we request an allocation in the `shared-cpu` partition with three nodes. The arrangement of the cluster machines looks something like this:
+
+```mermaid
+flowchart LR
+    subgraph login [Login Node]
+        direction TB
+        A(User terminal) --> B(SLURM Scheduler)
+    end
+    subgraph nodes [Compute Nodes]
+        subgraph part1 [Partition shared-cpu]
+            p1N1[Node 1]
+            p1N2[Node 2]
+            p1N3[Node 3]
+            p1N4[Node 4]
+            p1N5[Node 5]
+            p1N6[Node 6]
+        end
+        subgraph part2 [Partition shared-gpu]
+            p2N1[Node 1]
+            p2N2[Node 2]
+            p2N3[Node 3]
+            p2N4[Node N]
+        end
+    end
+user["`**Your computer**`"]-->|SSH| A
+DB[(Home & Scratch BeeGFS)] -.- login
+DB -.- nodes
+soft[(Software via `module`)] -.- login
+soft -.- nodes
+
+B ==> p1N1
+B ==> p1N2
+B -.-> p1N3
+B ==> p1N4
+B -.-> p1N5
+B -.-> p1N6
+B -.-> p2N1
+B -.-> p2N2
+B -.-> p2N3
+B -.-> p2N4
+
+```
+The user logs in via SSH to the login node and creates a terminal, which has access to the Home and Scratch directories. They request the allocation via the scheduler on the login node (and others). The Scheduler is connected to all the nodes (dotted arrows) and allocates the three nodes for the user (thick lines) from the `shared-cpu` partition, which also has access to the Home/Scratch database.
 
 ### The login node
 
@@ -258,8 +305,36 @@ Often a project will require a specific set of python packages that are not easi
 
 Two options exist for managing a virtual environment: the `virtualenv` command or the `conda` command. Often this boils down to a matter of preference, and my preference is for `conda`. 
 
-TODO: Add a guide on how to use Conda here.
+#### `virtualenv`
 
+A brief guide on how to use the `virtualenv` system can be found [on the HPC documentation)(https://doc.eresearch.unige.ch/hpc/applications_and_libraries#custom_python_lib) but as I have not used it, I can't offer much more advice.
+
+#### Anaconda/Miniconda
+
+Conda and it's related cousins can be installed directly into the user's home directory with no problems.
+
+Conda functions as **both an environment manager as well as a package manager** for python, and does a better job of handling dependencies than the native `pip` functionality that ships with python. For example, when installing a new package Conda will check the dependency versions of that package against already installed versions, and adjust the installed versions if possible. `pip` will not do this. This often, however, comes at the cost of longer time spend on resolving dependencies as compared to `pip`.
+
+Conda also supports multiple **channels** for package installation. This is so that, for example, if you are installing PyTorch you can also install the versions of (made-up example) SciKit-Learn which have been modified by the PyTorch team to work better with their package. This is useful in a variety of contexts, and makes GPU support easier.
+
+By default vanilla Anaconda (from Continuum IO) **uses only the official Continuum channel**. The community-managed repository **conda-forge**, is not supported. This channel is far more complete and active than the official channel, and generally is preferable. For this reason I will show you how to install **miniforge**, a conda-like manager which by default relies only on conda-forge packages.
+
+#### How to install conda miniforge
+
+[At this link](https://github.com/conda-forge/miniforge) you will find the latest version of miniforge and a full installation guide for how to install the manager. This is almost a turn-key solution, and once you have the system installed you can use Conda as you please to make new environments.
+
+#### Using conda environments in batch scripts
+
+When you submit a batch script to the scheduler to run, you must be able to activate the conda environment that you need for your script. This unfortunately is not as easy as running `conda activate myenv` because **SLURM jobs using a script do not first run your `~/.bashrc` file**. 
+
+The workaround, however, is very simple: You just need to make sure to activate conda itself first. Adding these two lines will work perfectly:
+
+```
+source ~/PATH_TO_CONDA_INSTALL/bin/activate
+conda activate myenv
+```
+
+after this you can use `python myscript.py` and have all the usual environment packages you expect.
 
 # Getting help
 
