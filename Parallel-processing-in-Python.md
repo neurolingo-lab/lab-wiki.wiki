@@ -11,6 +11,8 @@ But even if you haven't done any of these steps, it's still completely doable to
 
 Donald Knuth once said that "premature optimization is the root of all evil." He wasn't wrong, but when you have a script that takes many minutes (or hours) to run optimization is no longer premature. How can you optimize your code to reduced wasted time?
 
+## Vectorization
+
 The first and easiest step is **vectorization** of mathematical operations. A good but silly example is a dot product of two matrices. Suppose we have two matrices that we want to perform the dot product of:
 
 ```python
@@ -47,3 +49,28 @@ vectorized operation took 152.5ms
 ```
 
 This means that the vectorized operation is 1500x faster! Why is this?
+
+In brief it is because of several reasons (many having to do with the guts of the operating system and python). However one reason is relevant to our discussion: What Numpy does in this example is effectively _hidden parallelization_ of the array operation.
+
+Numpy's back-end code is primarily written in C, a low-level and highly performant language. It takes advantage of many features of modern CPUs intended to speed up array operations (or more generally, Single Instruction Multiple Data (SIMD) instructions to the CPU to perform the same operation on many numbers). The Numpy code for array multiplication is written in C and compiled, so once you tell it to multiply two very large arrays the operation is quickly and efficiently spread across all CPU cores.
+
+Admittedly this is a toy example that really shows a huge improvement, but with some thought even more complicated tasks can be vectorized efficiently. Even some that already use Numpy! If we want to compute the mean pixel intensity for each pixel across several hundred 1000x1000 images, we could write a for loop to do so. However we could speed things up drastically by simply _stacking the images along a new dimension_, making a 3-D array of 2-D images. Then we simply average across the new dimension.
+
+## Pre-compilation
+
+Supposing we have done all we could to vectorize our operations in code, the next step for a slow and difficult function is to try **pre-compilation** of the section of code that is very slow.
+
+Python is an _interpreted_ programming language: This means that each line of python is executed separately from the others, in sequence, by the language. When a line runs it is translated into CPU instructions on-the-fly, executed, and when done the next line is passed to the process.
+
+Other languages are often _compiled_, meaning that the entire script or program is processed ahead of time. The whole program is processed into bytecode (the CPU instructions) all at once, taking into account what future and past steps are doing, and then passed in one big set of instructions.
+
+In practice this means that while interpreted languages are very easy to work with for scripting, testing, on-the-fly analysis, and interactive developing they are not as efficient or as fast as compiled languages. The interpreter loop (Read --> evaluate --> print --> loop back) introduces a lot of overhead communication. If you want to go as fast as possible this can often be a bottleneck, especially when you have a complicated function with many steps that must be applied over and over again.
+
+Python's beauty is that the ecosystem often address problems like this with useful packages. In this case one such excellent package is [**Numba**](https://numba.pydata.org/), which allows for python numpy code to be **pre-compiled** before being executed many many times.
+
+While Numba does have [quite a few restrictions on what kind of code can be pre-compiled](https://numba.readthedocs.io/en/stable/reference/pysupported.html#pysupported), and requires that the compiled function must take objects of a fixed type that can be inferred, it can yield enormous speed-ups. Numba also supports automatic parallelization of for loops, and for very, very advanced users (or less advanced users who have masochistic tendencies) can also be used to compile custom kernels for CUDA GPUs.
+
+Pre-compilation is a difficult process, and requires understanding on a lower level how Python and the data you work with in Numpy operated, but it can yield great gains for custom math applied thousands of times.
+
+# Step 1: Using many CPUs
+
