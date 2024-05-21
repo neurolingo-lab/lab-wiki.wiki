@@ -74,3 +74,35 @@ Pre-compilation is a difficult process, and requires understanding on a lower le
 
 # Step 1: Using many CPUs
 
+So it's come to this: You need to split your code up, whether because it cannot be easily vectorized or is just too heavy to run alone, to run in parallel on many CPUs on your machine. The good news is: splitting across cores is easy! 
+
+A good preparation to this step is to run your code and look at the task manager/activity monitor/`htop` output for your machine. What does the CPU utilization look like? Is it a single core at 100% all of the time? Or is it a sawtooth function of 100% --> 5% --> 100%? Or possibly, is it already using all the cores, all the time? 
+
+In the first two cases using CPU parallelization will yield a speed up. In the latter case, you're honestly at a point where you need to skip this step and go straight to multi-machine computation (clusters, cloud compute, etc).
+
+There are several libraries for parallelization on single machines in python. By default python ships with the `multiprocessing` module, which can create a pool of workers (cores) to which function evaluations can be assigned. Let's take a look at this first:
+
+```python
+import multiprocessing
+import numpy as np
+import time
+
+A = np.random.randn(200)
+B = np.random.randn(200)
+
+def my_slow_function(x, y):
+    time.sleep(1)
+    return x @ y
+
+# Single-process implementation first
+tic = time.time()
+for i in range(5):
+    _ = my_slow_function(A, B)
+toc = time.process_time()
+print(f"Serial evaluation took {toc - tic:0.2f} s")
+
+# Generate a pool of workers
+pool = multiprocessing.Pool(processes=5)
+tic = time.time()
+results = pool.map(my_slow_func, [(A,B)]*5)
+toc = time.time()
