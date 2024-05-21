@@ -230,7 +230,7 @@ flowchart TD
     Cluster -->|gather| Client
 ```
 
-```
+```python
 from dask.distributed import Client, LocalCluster
 
 futures = []
