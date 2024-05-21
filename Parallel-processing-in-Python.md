@@ -80,29 +80,185 @@ A good preparation to this step is to run your code and look at the task manager
 
 In the first two cases using CPU parallelization will yield a speed up. In the latter case, you're honestly at a point where you need to skip this step and go straight to multi-machine computation (clusters, cloud compute, etc).
 
-There are several libraries for parallelization on single machines in python. By default python ships with the `multiprocessing` module, which can create a pool of workers (cores) to which function evaluations can be assigned. Let's take a look at this first:
+There are several libraries for parallelization on single machines in python. I will cover some of them here to see what options are available, but if you're in a hurry and just want to know what I recommend, skip to the section labeled **Dask**, which is my recommended way to parallelize. It allows for single-machine parallel code to be extended to many machines seamlessly.
+
+## `multiprocessing` module
+
+By default python ships with the `multiprocessing` module, which can create a pool of workers (cores) to which function evaluations can be assigned. Let's take a look at this first:
 
 ```python
 import multiprocessing
 import numpy as np
 import time
 
-A = np.random.randn(200)
-B = np.random.randn(200)
+# If you're running an interactive interpreter, this is necessary to get the child processes to inherit the function
+# 'my_slow_function'. In a script it's not necessary. The "fork" method of spawning isn't supported at all on Windows.
+multiprocessing.set_start_method("fork")
 
-def my_slow_function(x, y):
+A = np.random.randn(200)
+
+def my_slow_function(x):
     time.sleep(1)
-    return x @ y
+    return x @ x
 
 # Single-process implementation first
 tic = time.time()
 for i in range(5):
-    _ = my_slow_function(A, B)
-toc = time.process_time()
+    _ = my_slow_function(A)
+toc = time.time()
 print(f"Serial evaluation took {toc - tic:0.2f} s")
 
 # Generate a pool of workers
-pool = multiprocessing.Pool(processes=5)
 tic = time.time()
-results = pool.map(my_slow_func, [(A,B)]*5)
+pool = multiprocessing.Pool(processes=5)
+results = pool.map(my_slow_function, [A]*5)
 toc = time.time()
+print(f"Serial evaluation took {toc - tic:0.2f} s")
+```
+
+results in what we might expect:
+```
+Serial evaluation took 5.02 s
+Serial evaluation took 1.05 s
+```
+
+Since we evaluated all function calls in parallel over 5 processes, it took 1/5 the time plus a little extra for the overhead of generating new processes.
+
+## `joblib` module
+
+The `multiprocessing` module can be annoying for several reasons in practice. It is sensitive to the system it is being used on, for example, and several functionalities are not available in Windows. It is also fragile for use in the interpreter (ipython as well, basically any "command line style" interaction with python) and cannot use functions defined there.
+
+The Joblib module is a powerful tool that extends the functionality of `multiprocessing` and uses the idea of _pipelines_ in how it's implemented. The core idea is that you generate a set of objects called "futures", which represent the outcome of a given computation. Futures are objects which initially are just placeholders, and once they are passed through the pipeline to compute become results.
+
+Let's take a look at how futures work:
+```python
+from joblib import delayed
+import numpy as np
+import time
+
+@delayed # This is a "wrapper" in python, equivalent to defining the function, then redefining it as delayed(my_func).
+def my_func(x):
+    time.sleep(1)
+    return x @ x
+
+A = np.random.randn(100, 100)
+
+tic = time.time()
+futures = [my_func(A)]*5
+toc = time.time()
+print(f"Generated future in {1000*(toc-tic):0.3f} ms")
+print(futures[0])
+```
+
+This results in a time of ~0.05ms. The futures took far less time to generate than we would expect from a function call. This is because it is simply a placeholder. When we look at a future, it contains only the function and the data input to the function. In order to get the outcome, we need to perform the computation using the `Parallel` class:
+
+```python
+from joblib import Parallel
+
+tic = time.time()
+Parallel(n_jobs=5)(futures)
+toc = time.time()
+print(f"Execution took {toc-tic:0.3f} s")
+```
+
+Actually executing the futures, across 5 processes or "jobs", takes about 1.170s. Notice that this is a little slower than `multiprocessing`, because of additional overhead from the joblib library to make it less painful to run things in parallel. The above can be compressed into a single line for convenience:
+
+```python
+def my_func(x):
+    time.sleep(1)
+    return x @ x
+
+Parallel(n_jobs=5)(delayed(my_func)([A]*5))
+```
+
+## Dask
+
+Dask is something of a heavy hitter, but also my recommended way to parallelize code in python.
+
+Dask is a many-in-one framework for dealing with big data and big computation. It provides methods of dealing with Pandas-style dataframes that are larger than memory (up to many TB in size), methods to parallelize computation locally, and even methods to parallelize across multiple machines. 
+
+Writing parallel code in Dask is less simple than `joblib` or `multiprocessing`, but has the advantage of only requiring a few changes to scale from a single computer all the way to hundreds of nodes on the cluster. The added complexity and overhead can be well worthwhile if you plan on expanding later.
+
+Dask uses the same concept of **futures** as `joblib`, which is to say placeholders for future computation. The way these placeholders work is a bit different than `joblib` however. 
+
+```python
+import dask
+from dask.distributed import LocalCluster
+import numpy as np
+import time
+
+@dask.delayed  # This functions similarly to the joblib delayed decorator, but returns a "dask.Future" object
+# instead of a tuple containing (function, arguments) when evaluated
+def matmult(X, Y):
+    time.sleep(1)
+    return X @ Y
+
+@dask.delayed
+def elemsq(X):
+    time.sleep(1)
+    return X ** 2
+
+A = np.random.randn(100, 100)
+B = np.random.randn(100, 100)
+
+# Let's first take a look at how the futures work. We will first multiply A and B, then do the element-wise square of the result
+C = matmult(A, B)
+print(C)  # We can get the intermediate future C for the matrix mult
+D = elemsq(C)
+print(D)  # or the final future for the chaining
+
+tic = time.time()
+print(D.compute())
+toc = time.time()
+print(f"Took {toc - tic:0.2f} s to compute")
+```
+
+Now instead of using something else (like in `joblib`) to compute the result, we can just call the `.compute()` method on the future, and it will run the computation and spit out the result. This takes the expected amount of time of 2 seconds.
+
+If we want to parallelize across futures objects, we need to create a "cluster" of workers. This cluster in the below example is just a set of worker processes on your computer that each use a core. Later on we will see how you can easily change to each worker being a whole job on the compute cluster. Below is a diagram of how the system works, roughly, and then some example code:
+
+```mermaid
+flowchart TD
+    subgraph Cluster
+        w1[Worker 1]
+        w2[Worker 2]
+        w3[Worker 3]
+        w4[worker 4]
+        w5[Worker 5]
+    end
+    Client -->|compute| Cluster
+    Cluster -->|gather| Client
+```
+
+```
+from dask.distributed import Client, LocalCluster
+
+futures = []
+for i in range(10):
+   futures.append(elemsq(matmult(A, B)))
+
+cluster = LocalCluster()  # A cluster that automatically uses all of your machine's CPUs
+client = cluster.get_client()  # The client lets us interact with the cluster
+
+tic = time.time()
+computed_futures = client.compute(futures)
+toc = time.time()
+print(f"Submitting futures took {toc - tic:0.4f} seconds")
+
+tic = time.time()
+results = client.gather(computed_futures)
+toc = time.time()
+print(f"Gathering results took {toc-tic:0.4f} seconds")
+```
+
+Which gives us:
+
+```
+Submitting futures took 0.0011 seconds
+Gathering results took 2.0492 seconds
+```
+
+Notice, the time spent computing isn't where we would think, based on how the `.compute()` method worked on the individual futures! When you call `client.compute(futures)` it doesn't wait for the computation to finish to return a result. Instead, what it does it parcel out the tasks to each of our workers. **`client.compute()` does not block!** It's just task submission, and the script can go ahead before the tasks are done
+
+`client.gather()` then collects the results once they're read **blocking the script from continuing until everything is done.** This is why this step takes the time we would expect, the 2 seconds.
+
