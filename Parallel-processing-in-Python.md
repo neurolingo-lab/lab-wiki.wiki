@@ -80,7 +80,7 @@ A good preparation to this step is to run your code and look at the task manager
 
 In the first two cases using CPU parallelization will yield a speed up. In the latter case, you're honestly at a point where you need to skip this step and go straight to multi-machine computation (clusters, cloud compute, etc).
 
-There are several libraries for parallelization on single machines in python. I will cover some of them here to see what options are available, but if you're in a hurry and just want to know what I recommend, skip to the section labeled **Dask**, which is my recommended way to parallelize. It allows for single-machine parallel code to be extended to many machines seamlessly.
+There are several libraries for parallelization on single machines in python. I will cover some of them here to see what options are available, but **if you're in a hurry and just want to know what I recommend**, use **`joblib` for local-only parallel work**, and use **Dask for stuff you may need to put on the cluster**.
 
 ## `multiprocessing` module
 
