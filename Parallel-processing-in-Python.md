@@ -173,9 +173,9 @@ Parallel(n_jobs=5)(delayed(my_func)([A]*5))
 
 ## Dask
 
-Dask is something of a heavy hitter, but also my recommended way to parallelize code in python.
+Dask is something of a heavy hitter, but also my recommended way to parallelize code in python if you might need to scale beyond one machine.
 
-Dask is a many-in-one framework for dealing with big data and big computation. It provides methods of dealing with Pandas-style dataframes that are larger than memory (up to many TB in size), methods to parallelize computation locally, and even methods to parallelize across multiple machines. 
+Dask is a many-in-one framework for dealing with big data and big computation. It provides methods of dealing with Pandas-style dataframes that are larger than memory (up to many TB in size), methods to parallelize computation locally, and even methods to parallelize across multiple machines. I will only talk about the `dask.delayed` and `dask.distributed` modules here, but others exist.
 
 Writing parallel code in Dask is less simple than `joblib` or `multiprocessing`, but has the advantage of only requiring a few changes to scale from a single computer all the way to hundreds of nodes on the cluster. The added complexity and overhead can be well worthwhile if you plan on expanding later.
 
@@ -261,4 +261,10 @@ Gathering results took 2.0492 seconds
 Notice, the time spent computing isn't where we would think, based on how the `.compute()` method worked on the individual futures! When you call `client.compute(futures)` it doesn't wait for the computation to finish to return a result. Instead, what it does it parcel out the tasks to each of our workers. **`client.compute()` does not block!** It's just task submission, and the script can go ahead before the tasks are done
 
 `client.gather()` then collects the results once they're read **blocking the script from continuing until everything is done.** This is why this step takes the time we would expect, the 2 seconds.
+
+**The power of Dask is that the `LocalCluster` can be replaced by many other interfaces, such as a SLURM cluster or even AWS instances. All you would need to do is swap that line out.**
+
+# Step 2: Many machines, many CPUs
+
+TBD
 
