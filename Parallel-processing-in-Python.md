@@ -1,7 +1,7 @@
 # Using multiple cores and multiple machines
 
 The best way to approach parallelization of tasks in Python is to code with parallel processing in mind from scratch:
- - Functionalize everything that can reasonably be functionalized. If you use a 2 or more lines of code more than two or three times (even across your entire project) it often can benefit from being a function. This makes it easier down the line to write new scripts as well.
+ - Functionalize everything that can reasonably be functionalized. If you use a chunk of code more than two or three times (even across your entire project) it often can benefit from being a function. This makes it easier down the line to write new scripts as well.
  - If you need to use for loops to accomplish anything computationally intensive (if it takes the loop more than 1-2 seconds to run, really) consider also functionalizing the contents of the loop (if it's more than one line). Later on if you want to split the loop across cores or machines it will help you tremendously.
  - The best way to parallelize is to avoid doing so at every opportunity. Often many computations can be sped up through _vectorization_, i.e. using arrays in numpy and other libraries to perform math rather than python native objects like lists.
 
