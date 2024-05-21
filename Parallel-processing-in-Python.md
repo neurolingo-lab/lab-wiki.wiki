@@ -9,7 +9,7 @@ But even if you haven't done any of these steps, it's still completely doable to
 
 # Step 0: Optimizing your code
 
-Donald Knuth once said that "premature optimization is the root of all evil." He wasn't wrong, but when you have a script that takes many minutes (or hours) to run optimization is no longer premature. How can you optimize your code to reduced wasted time?
+Donald Knuth once said that "premature optimization is the root of all evil." He wasn't wrong, but when you have a script that takes many minutes (or hours) to run optimization is no longer premature. How can you optimize your code to reduce wasted time?
 
 ## Vectorization
 
@@ -36,7 +36,7 @@ print(f"For loop multiplication took {toc - tic:0.1f} s")
 
 # Now lets try the smart thing
 ntic = time.process_time()
-arroutput = A @ B
+arroutput = A @ B  # the @ operator is python shorthand for np.dot(A, B)
 ntoc = time.process_time()
 print("vectorized operation took {ntoc-ntic:0.1f} s")
 ```
@@ -50,9 +50,9 @@ vectorized operation took 152.5ms
 
 This means that the vectorized operation is 1500x faster! Why is this?
 
-In brief it is because of several reasons (many having to do with the guts of the operating system and python). However one reason is relevant to our discussion: What Numpy does in this example is effectively _hidden parallelization_ of the array operation.
+Many factors affect the result, but the major speedup occurs because Numpy in this example is effectively performing _hidden parallelization_ of the array operation.
 
-Numpy's back-end code is primarily written in C, a low-level and highly performant language. It takes advantage of many features of modern CPUs intended to speed up array operations (or more generally, Single Instruction Multiple Data (SIMD) instructions to the CPU to perform the same operation on many numbers). The Numpy code for array multiplication is written in C and compiled, so once you tell it to multiply two very large arrays the operation is quickly and efficiently spread across all CPU cores.
+Numpy's back-end code is primarily written in C, a low-level and highly performant language. It takes advantage of many features of modern CPUs intended to speed up array operations (or more generally, Single Instruction Multiple Data (SIMD) operations to perform the same operation on many numbers). The Numpy code for array multiplication is written in C and compiled, so once you tell it to multiply two very large arrays the operation is quickly and efficiently spread across all CPU cores.
 
 Admittedly this is a toy example that really shows a huge improvement, but with some thought even more complicated tasks can be vectorized efficiently. Even some that already use Numpy! If we want to compute the mean pixel intensity for each pixel across several hundred 1000x1000 images, we could write a for loop to do so. However we could speed things up drastically by simply _stacking the images along a new dimension_, making a 3-D array of 2-D images. Then we simply average across the new dimension.
 
