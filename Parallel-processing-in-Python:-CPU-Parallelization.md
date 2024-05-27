@@ -1,4 +1,4 @@
-# Using multiple cores and multiple machines
+# Using multiple cores
 
 The best way to approach parallelization of tasks in Python is to code with parallel processing in mind from scratch:
  - Functionalize everything that can reasonably be functionalized. If you use a chunk of code more than two or three times (even across your entire project) it often can benefit from being a function. This makes it easier down the line to write new scripts as well.
@@ -111,7 +111,7 @@ A good preparation to this step is to run your code and look at the task manager
 
 In the first two cases using CPU parallelization will yield a speed up. In the latter case, you're honestly at a point where you need to skip this step and go straight to multi-machine computation (clusters, cloud compute, etc).
 
-There are several libraries for parallelization on single machines in python. I will cover some of them here to see what options are available, but **if you're in a hurry and just want to know what I recommend**, use **`joblib` for local-only parallel work**, and use **Dask for stuff you may need to put on the cluster**.
+There are several libraries for parallelization on single machines in python. I will cover some of them here to see what options are available, but **if you're in a hurry and just want to know what I recommend**, use **`joblib` for local-only parallel work**, and use **Dask if you need to be able to communicate between processes**.
 
 ## `multiprocessing` module
 
@@ -204,7 +204,7 @@ Parallel(n_jobs=5)(delayed(my_func)([A]*5))
 
 ## Dask
 
-Dask is something of a heavy hitter, but also my recommended way to parallelize code in python if you might need to scale beyond one machine.
+Dask is something of a heavy hitter, but allows for incredibly powerful techniques to make large-scale parallel computation doable, especially for tasks requiring many steps that communicate with one another.
 
 Dask is a many-in-one framework for dealing with big data and big computation. It provides methods of dealing with Pandas-style dataframes that are larger than memory (up to many TB in size), methods to parallelize computation locally, and even methods to parallelize across multiple machines. I will only talk about the `dask.delayed` and `dask.distributed` modules here, but others exist.
 
@@ -294,8 +294,4 @@ Notice, the time spent computing isn't where we would think, based on how the `.
 `client.gather()` then collects the results once they're read **blocking the script from continuing until everything is done.** This is why this step takes the time we would expect, the 2 seconds.
 
 **The power of Dask is that the `LocalCluster` can be replaced by many other interfaces, such as a SLURM cluster or even AWS instances. All you would need to do is swap that line out.**
-
-# Step 2: Many machines, many CPUs
-
-TBD
 
