@@ -50,13 +50,44 @@ vectorized operation took 152.5ms
 
 This means that the vectorized operation is 1500x faster! Why is this?
 
-Many factors affect the result, but the major speedup occurs because Numpy in this example is effectively performing _hidden parallelization_ of the array operation.
+Many factors affect the result (look up the Python global interpreter lock, or GIL, for the other huge reason) but one major speedup occurs because Numpy in this example is effectively performing _hidden parallelization_ of the array operation.
 
 Numpy's back-end code is primarily written in C, a low-level and highly performant language. It takes advantage of many features of modern CPUs intended to speed up array operations (or more generally, Single Instruction Multiple Data (SIMD) operations to perform the same operation on many numbers). The Numpy code for array multiplication is written in C and compiled, so once you tell it to multiply two very large arrays the operation is quickly and efficiently spread across all CPU cores.
 
 Admittedly this is a toy example that really shows a huge improvement, but with some thought even more complicated tasks can be vectorized efficiently. Even some that already use Numpy! If we want to compute the mean pixel intensity for each pixel across several hundred 1000x1000 images, we could write a for loop to do so. However we could speed things up drastically by simply _stacking the images along a new dimension_, making a 3-D array of 2-D images. Then we simply average across the new dimension.
 
-## Pre-compilation
+```python
+images = []
+for i in range(100):
+    image = np.random.randn(1000, 1000)
+    images.append(image)
+
+# The slow way: For each element i and j, take the mean
+def pixavg(images, i, j):
+    pixvals = [image[i, j] for image in images]
+    return sum(pixvals) / len(pixvals)
+
+averages = np.zeros((1000, 1000))
+tic = time.process_time()
+for i in range(image.shape[0]):
+    for j in range(image.shape[1]):
+        averages[i, j] = pixavg(images, i, j)
+toc = time.process_time()
+print(f"Serial averaging took {toc - tic:0.3f} seconds")
+
+# The fast way: stacking
+# np.stack concatenates arrays along a new axis, which becomes the new first dimension
+# The shape of the stacked array will be (100, 1000, 1000), i.e. (N_images x X_pix x Y_pix)
+vecimages = np.stack(images)
+tic = time.process_time()
+vecaverages = np.mean(vecimages, axis=0)
+toc = time.process_time()
+print(f"Vectorized evaluation took {toc - tic:0.3f} seconds")
+```
+
+Yielding a speed of 9.808 seconds for the for loop and 0.035 seconds for the numpy computation.
+
+## Pre-compilation (Optional)
 
 Supposing we have done all we could to vectorize our operations in code, the next step for a slow and difficult function is to try **pre-compilation** of the section of code that is very slow.
 
