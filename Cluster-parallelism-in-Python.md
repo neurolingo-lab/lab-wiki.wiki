@@ -8,9 +8,9 @@ This guide will aim to show you easy ways to split computation across many insta
 
 ## "Embarrassing" parallelism
 
-This is a form of parallelism which is simple in nature: If you have many computations which can be done independently of one another, parallelizing them is considering "embarrassing" because it is so easy! For example, if you would like to fit a model to many different subjects then parallelizing so that each subject is fit on a different cluster node is a very simple process that yields huge gains.
+This is a form of parallelism which is simple in nature: If you have many computations which can be done independently of one another, parallelizing them is considering "embarrassing" because it is so easy! If you would like to, for example, fit a model to many different subjects then you could use a separate machine to fit each one. This is a simple process that yields huge gains.
 
-In general there are many place in most researchers' code that can be embarrassingly parallel. Take this toy example:
+In general there are many places in most researchers' code that can be embarrassingly parallel. Take this toy example:
 
 ```python
 results = []
@@ -18,7 +18,9 @@ for subject in subjects:
     results.append(my_very_complicated_analysis(subject))
 ```
 
-Since every run of the analysis is independent, you can easily split the for loop across machines. However this case would be more complicated to parallelize:
+Since every run of the analysis is independent, you can easily split the for loop across machines. Each machine would compute an iteration at the same time.
+
+The case below, however, would be more complicated to parallelize:
 
 ```python
 results = []
@@ -29,11 +31,11 @@ for curr_data in all_data:
     results.append(result)
 ```
 
-Because each step relies on the result of the prior step, you can't paralellize across machines (this is a sequential analysis). You may however be able to parallelize steps within the complicated analysis, but unless they take >10m to run it's often going to take longer on the cluster because of overhead (queue time, spinning up an allocation, loading python, etc). Dask can sometimes yield improvements in the latter case but is a huge pain.
+Because each step relies on the result of the prior step, you can't paralellize across machines (this is a sequential analysis). You may however be able to parallelize steps within the complicated analysis, but unless they take >10m to run it's often going to take longer on the cluster because of overhead (queue time, spinning up an allocation, loading python, etc). Dask can yield improvements in the latter case but is complicated and difficult to deploy.
 
 # Splitting up a loop: The basic flow
 
-When we want to split up a loop into many machines, the simplest and best method is often to break out the slow loop into it's own script, then run that using the cluster. Let's look at a simple example (This is far too light of a script to bother using the cluster normally):
+When we want to split up a loop into many machines the simplest and best method is often to break out the slow loop into it's own script. Then we can run that script using the cluster. Let's look at a simple example:
 
 ```python
 import numpy as np
@@ -50,9 +52,9 @@ for i, j in pairs:
     results.append(arrays[i] @ arrays[j])
 ```
 
-Now this would normally take about 25 minutes to run on a laptop, and uses all of the CPUs of the machine natively thanks to Numpy. Each individual loop is very, very fast however and it wouldn't make sense to split each iteration into a separate job for a machine.
+Now this would normally take about 25 minutes to run on a laptop, and uses all of the CPUs of the machine natively thanks to Numpy. It would, however, use about 100GB of memory so most computers can't handle it.
 
-We will instead split the computation into 5 "chunks", so that there each processing job is long enough to not have a huge overhead cost of starting up. Each of these chunks should have access to multiple CPUs, ideally, since Numpy is multi-core.
+Each individual loop is very, very fast in this script. If we were to split into each iteration we would burn a tremendous amount of time per iteration creating a new job. We will instead split the computation into 5 "chunks", so that there each processing job is long enough to not have a huge overhead cost of starting up. Each of these chunks should have access to multiple CPUs, ideally, since Numpy is multi-core.
 
 The basic steps we will perform are:
 1. Set up the script so that it can take in command-line arguments to know which chunk of data to process
@@ -122,6 +124,8 @@ Calculating pairs from 4000 to 6000
 ```
 
 ## Generating a batch script for SLURM
+
+We now need to make a batch script for the SLURM scheduler. More details can be found in the article about [[Unige clusters]].
 
 SLURM supports a feature called "job arrays" which makes embarrassing parallelism like this very simple to implement. Let's look at an example:
 
