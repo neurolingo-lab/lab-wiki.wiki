@@ -155,6 +155,6 @@ and the cluster will handle the rest of the allocation, spinning up of jobs, and
 
 We can then merge the results as necessary (although in this case we really shouldn't: it would result in a file that is 75GB!) and perform analysis.
 
-## When parallelism can't be embarassing
+# When parallelism can't be embarassing
 
 This section will be filled out eventually. The basic message will be that if you can't neatly split across data, you need tools like `dask` to allow for communication between machines on a cluster. If you need this info now, please look at `dask.distributed` and `dask_jobqueue` for more information.
