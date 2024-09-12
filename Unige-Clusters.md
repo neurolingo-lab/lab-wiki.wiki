@@ -238,31 +238,7 @@ For a detailed list of partitions and their limits (run time, number of CPUs, et
 
 Sometimes you may want to access many CPUs, GPUs, or a lot of memory interactively. This is useful when you are debugging a script, or when you are running a script that requires a lot of resources and you want to see the output in real time. It's not ideal to run this kind of task in a job script because you won't be able to run commands interactively.
 
-You can request resources from the scheduler for an interactive session using the `salloc` command. This command will take the same arguments as the `sbatch` command's header, and will allocate resources to you interactively. You can then run commands on the allocated resources as if you were running them on the login node.- [The Unige Clusters: Baobab, Yggdrasil, and Bamboo (WIP)](#the-unige-clusters-baobab-yggdrasil-and-bamboo-wip)
-- [The Unige Clusters: Baobab, Yggdrasil, and Bamboo (WIP)](#the-unige-clusters-baobab-yggdrasil-and-bamboo-wip)
-  - [Why bother with the cluster?](#why-bother-with-the-cluster)
-  - [How clusters work](#how-clusters-work)
-    - [The login node](#the-login-node)
-    - [The scheduler](#the-scheduler)
-    - [Partitions](#partitions)
-    - [Storage](#storage)
-    - [Bringing it all together](#bringing-it-all-together)
-    - [TL;DR](#tldr)
-  - [Running jobs on the cluster](#running-jobs-on-the-cluster)
-    - [Why and when do I use the cluster?](#why-and-when-do-i-use-the-cluster)
-    - ["Embarassing" parallelism](#embarassing-parallelism)
-    - [How to run jobs on the cluster with job scripts](#how-to-run-jobs-on-the-cluster-with-job-scripts)
-    - [How to run jobs on the cluster with interactive terminal sessions](#how-to-run-jobs-on-the-cluster-with-interactive-terminal-sessions)
-    - [Remote desktop access on the cluster](#remote-desktop-access-on-the-cluster)
-    - [OpenOnDemand (Jupyter notebooks and VS Code)](#openondemand-jupyter-notebooks-and-vs-code)
-  - [Software on the cluster](#software-on-the-cluster)
-    - [Python environments in the cluster](#python-environments-in-the-cluster)
-      - [`virtualenv`](#virtualenv)
-      - [Anaconda/Miniconda](#anacondaminiconda)
-      - [How to install conda miniforge](#how-to-install-conda-miniforge)
-      - [Using conda environments in batch scripts](#using-conda-environments-in-batch-scripts)
-- [Getting help](#getting-help)
-
+You can request resources from the scheduler for an interactive session using the `salloc` command. This command will take the same arguments as the `sbatch` command's header, and will allocate resources to you interactively. You can then run commands on the allocated resources as if you were running them on the login node.
 
 For example, here we can request an interactive session with 4 CPUs and 8GB of memory on the debug partition, which is reserved for very short testing jobs (<15m):
 
