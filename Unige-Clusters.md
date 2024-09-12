@@ -336,7 +336,7 @@ Two options exist for managing a virtual environment: the `virtualenv` command o
 
 #### `virtualenv`
 
-A brief guide on how to use the `virtualenv` system can be found [on the HPC documentation)(https://doc.eresearch.unige.ch/hpc/applications_and_libraries#custom_python_lib) but as I have not used it, I can't offer much more advice.
+A brief guide on how to use the `virtualenv` system can be found [on the HPC documentation](https://doc.eresearch.unige.ch/hpc/applications_and_libraries#custom_python_lib) but as I have not used it, I can't offer much more advice. It works very similarly to `conda`, except that you must usually use `source ./virtual_env_folder/bin/activate` to activate the environment rather than `conda activate myenv`, and you can only use `pip` as a package manager.
 
 #### Anaconda/Miniconda
 
