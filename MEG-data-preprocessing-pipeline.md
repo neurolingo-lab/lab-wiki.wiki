@@ -70,11 +70,11 @@ You are now ready for sensor-space analysis.
 # Preparing source space
 If you have obtained a T1 structural scan of the subject, the first thing to do is to convert the dicom file using the recon-all command in your FreeSurfer (FS), which will automatically create a few subfolders in your designated MRI data folder. In the following command I ask the data to be organized into /sub24 in my default FS subject directory, in which case I had to manually set by the first command because I’m using a virtual Linux machine to run FS on my Windows computer like the following:
 
-`export SUBJECTS_DIR=/mnt/d/MEG_YS/fs_subjects`
-
-`file=/mnt/d/MEG_YS/rawMRI/024/3531A593`
-
-`recon-all -i $file -s sub24 -all`
+```
+export SUBJECTS_DIR=/mnt/d/MEG_YS/fs_subjects
+file=/mnt/d/MEG_YS/rawMRI/024/3531A593
+recon-all -i $file -s sub24 -all
+```
 
 ![image](https://github.com/user-attachments/assets/cf10d622-f08b-4c53-a84e-218281a190c9)
 
