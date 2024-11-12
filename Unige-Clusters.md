@@ -1,4 +1,4 @@
-- [The Unige Clusters: Baobab, Yggdrasil, and Bamboo (WIP)](#the-unige-clusters-baobab-yggdrasil-and-bamboo-wip)
+- [The Unige Clusters: Baobab, Yggdrasil, and Bamboo](#the-unige-clusters-baobab-yggdrasil-and-bamboo)
   - [Why bother with the cluster?](#why-bother-with-the-cluster)
   - [How clusters work](#how-clusters-work)
     - [The login node](#the-login-node)
@@ -23,15 +23,15 @@
 - [Getting help](#getting-help)
 
 
-# The Unige Clusters: Baobab, Yggdrasil, and Bamboo (WIP)
+# The Unige Clusters: Baobab, Yggdrasil, and Bamboo
 
 The University of Geneva hosts and manages three computing clusters, two of which are (at the time of this writing) available to everyone to use:
  - Baobab, the largest cluster.
    - Baobab is hosted at Uni Dufour, the primary admin center of Unige, and has the largest number of computing resources (CPU and GPU alike) available
  - Yggdrasil, the astronomy cluster (open to all use however)
    - Yggdrasil is hosted near Versoix and is a smaller cluster with fewer CPU and GPU resources. Data between Baobab and Yggdrasil is not synced.
- - Bamboo, the planned cluster
-   - Bamboo has been in the works for several years and should be online soon-ish, and will host additional capacity at Biotech. It's currently not clear whether This will replace Baobab or not, but the plan seems to be yes.
+ - Bamboo, the Biotech cluster
+   - Bamboo has been in the works for several years and is now online. It is located at Campus Biotech. It's currently not clear whether this cluster will eventually replace Baobab or not, but the initial plan was to have it do so.
 
 The official cluster documentation can be found [at the Unige HPC docs website](https://doc.eresearch.unige.ch/). This document is meant to introduce you to how clusters in general work, as the official documentation assumes some degree of familiarity with HPC systems. **For specifics on how to use the Unige clusters, you should refer to the official documentation.**
 
