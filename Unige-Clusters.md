@@ -37,7 +37,7 @@ The official cluster documentation can be found [at the Unige HPC docs website](
 
 You can also learn about specific commands using the `man` linux command. This is a general tool to read the `man`ual for any given linux command. For example, to read the manual for the `sbatch` command you would type `man sbatch` into the terminal.
 
-**NOTE:** Right now all Unige clusters are *free to use for all Unige groups*, but this may be changing in the near-ish future. It may be that eventually we will need to pay a small amount (<0.02 CHF/core-hour) to use the clusters. This is still being discussed, but it's worth keeping in mind.
+**NOTE:** Right now all Unige clusters are *free to use for all Unige groups*, but this will be changing in the near future. Beginning January 2025 we will need to pay a small amount (<0.02 CHF/core-hour) to use the clusters. This means that you should be deliberate about how you use the clusters, and try not to waste resources!
 
 ## Why bother with the cluster?
 
@@ -261,17 +261,19 @@ The Unige clusters also support remote desktop access of the clusters using a pr
 
 If you would like to run e.g. FreeSurfer on a compute node, you can open an X2Go session on the login node, and then open a terminal and use the same `salloc` request as above. The session will automatically switch to the compute node once your allocation is granted.
 
-**I strongly recommend against using this feature**. X2Go on the Unige clusters is very unstable, and you will often find that your session will crash or freeze. It's much better to run your jobs using job scripts or interactive sessions.
+**I recommend against using this feature**. X2Go on the Unige clusters is very unstable in my experience, and you will often find that your session will crash or freeze. It's much better to run your jobs using job scripts or interactive sessions.
 
-You can alternatively run a GUI application via X forwarding over SSH. This is a bit more complicated, but it's more stable than X2Go. Figuring this out is left as an exercise to the reader.
+OpenOnDemand, discussed in the next session, also supports remote desktops. This is much more stable from a brief test I ran, and if you want to run GUI applications this seems to be a very nice option!
 
-### OpenOnDemand (Jupyter notebooks and VS Code)
+### OpenOnDemand (Jupyter notebooks, VS Code, Remote Desktop)
 
 A new and experimental feature on the cluster is a service called "OpenOnDemand" which allows for a web-based interface for launching a number of pre-built apps including Jupyter notebooks and a VS Code like instance. This is a great way to run code interactively on the cluster, and is especially useful for running code that requires a interactive plotting in a jupyter framework.
 
 [The documentation for using the service is here](https://doc.eresearch.unige.ch/hpc/how_to_use_openondemand)
 
-And you can access the service at [the OOD host for Baobab, which is the only cluster that has implemented it.](https://openondemand.baobab.hpc.unige.ch). Note that you will need to log in with your Unige account. Currently this service is in beta testing so you will need to request access on the [HPC community forums](https://hpc-community.unige.ch/t/baobab-openondemand-is-now-available/).
+And you can access the service at [the OOD host for Baobab, which is the only cluster that has implemented it.](https://openondemand.baobab.hpc.unige.ch). Note that you will need to log in with your Unige account.
+
+If you are completely new to the cluster but only need to run a single job with more CPU/Memory than you would usually have access to, this could be a nice option to keep a familiar desktop environment while getting what you need.
 
 ## Software on the cluster
 
