@@ -6,15 +6,15 @@ Members of the lab are free to edit this wiki as necessary. Please organize and 
 
 ## Experimental resources
 
-[[Getting-ethics-approval-for-non‐clinical-MEEG]]
+[[Ethics approval for non-clinical M/EEG|Getting-ethics-approval-for-non‐clinical-MEEG]]
 
-[[MEG-data-preprocessing-pipeline]]
+[[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
 
 ## Computing resources
-[[One‐machine-parallelism-in-Python]]
+[[Parallelizing your code for running on a single computer|One‐machine-parallelism-in-Python]]
 
-[[Unige-Clusters]]
+[[The Unige clusters and how to use them|Unige-Clusters]]
 
-[[Platform-use-and-costs]]
+[[The cost of using the Unige clusters|Platform-use-and-costs]]
 
-[[Cluster-parallelism-in-Python]]
+[[Parallelizing your code for the cluster|Cluster-parallelism-in-Python]]
