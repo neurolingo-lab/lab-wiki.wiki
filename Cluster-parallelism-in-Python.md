@@ -54,7 +54,9 @@ for i, j in pairs:
 
 Now this would normally take about 25 minutes to run on a laptop, and uses all of the CPUs of the machine natively thanks to Numpy. It would, however, use about 100GB of memory so most computers can't handle it.
 
-Each individual loop is very, very fast in this script. If we were to split into each iteration we would burn a tremendous amount of time per iteration creating a new job. We will instead split the computation into 5 "chunks", so that there each processing job is long enough to not have a huge overhead cost of starting up. Each of these chunks should have access to multiple CPUs, ideally, since Numpy is multi-core.
+Each individual loop is very, very fast in this script. If we were to split into each iteration we would burn a tremendous amount of time per iteration creating a new job. We will instead split the computation into 5 "chunks", so that there each processing job is long enough to not have a huge overhead cost of starting up. Each of these chunks should have access to multiple CPUs, ideally, since Numpy is multi-core. 
+
+This example requires this "chunking", but if each inner step of your loop is already slow (>20m to run) then you can safely ignore the chunking components of the example.
 
 The basic steps we will perform are:
 1. Set up the script so that it can take in command-line arguments to know which chunk of data to process
@@ -65,7 +67,7 @@ The basic steps we will perform are:
 
 ## Modifying the script
 
-First we need to save our inputs, since we're generating them from scratch.
+First we need to save our inputs, since we're generating them from scratch. In your case if the inputs are existing data, such as recordings or task information you won't need to do this.
 
 ```python
 import numpy as np
@@ -79,7 +81,9 @@ with open("mydata.pkl", "wb") as fw:
 
 Now we have a file that contains all our arrays.
 
-We can now modify the script to take arguments from the command line when it is run. There are several ways to do this, but the most informative and easy is `argparse` which is a built-in library. More detailed documentation on `argparse` [can be found in the Python documentation](https://docs.python.org/3/library/argparse.html). We want the script to take the chunk size per chunk, the identity of the chunk we want it to process, and the location of the file containing our arrays.
+We can now modify the script to take arguments from the command line when it is run. There are several ways to do this, but the most informative and easy is `argparse` which is a built-in library. More detailed documentation on `argparse` [can be found in the Python documentation](https://docs.python.org/3/library/argparse.html), such as how to create required arguments and boolean flags.
+
+We want the script to take the chunk size per chunk, the identity of the chunk we want it to process, and the location of the file containing our arrays:
 
 ```python
 import numpy as np
