@@ -134,7 +134,7 @@ We now need to make a batch script for the SLURM scheduler. More details can be 
 SLURM supports a feature called "job arrays" which makes embarrassing parallelism like this very simple to implement. Let's look at an example:
 
 ```bash
-#!/bin/sh
+#!/bin/bash
 #SBATCH --job-name=myscript_run
 #SBATCH --array=0-4
 #SBATCH --ntasks=1
