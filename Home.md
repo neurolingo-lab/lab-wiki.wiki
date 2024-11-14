@@ -6,11 +6,11 @@ Members of the lab are free to edit this wiki as necessary. Please organize and 
 
 ## Experimental resources
 
-[[Getting-ethics-approval-for-non-clinical-MEEG]]
+[[Getting-ethics-approval-for-non‐clinical-MEEG]]
 [[MEG-data-preprocessing-pipeline]]
 
 ## Computing resources
-[[One-machine-parallelism-in-Python]]
+[[One‐machine-parallelism-in-Python]]
 [[Unige-Clusters]]
 [[Platform-use-and-costs]]
 [[Cluster-parallelism-in-Python]]
