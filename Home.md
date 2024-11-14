@@ -6,6 +6,8 @@ Members of the lab are free to edit this wiki as necessary. Please organize and 
 
 ## Experimental resources
 
+[[The cost of using the Biotech HNP platform (MEG, MRI, etc.)|Platform-use-and-costs]]
+
 [[Ethics approval for non-clinical M/EEG|Getting-ethics-approval-for-non‐clinical-MEEG]]
 
 [[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
@@ -14,7 +16,5 @@ Members of the lab are free to edit this wiki as necessary. Please organize and 
 [[Parallelizing your code for running on a single computer|One‐machine-parallelism-in-Python]]
 
 [[The Unige clusters and how to use them|Unige-Clusters]]
-
-[[The cost of using the Unige clusters|Platform-use-and-costs]]
 
 [[Parallelizing your code for the cluster|Cluster-parallelism-in-Python]]
