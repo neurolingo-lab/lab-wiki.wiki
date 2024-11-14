@@ -1,6 +1,6 @@
 # Using many machines to parallelize
 
-After reading [[Parallel processing in Python: CPU]] (which you should read first unless you're very familiar with it) it's natural to ask: what if I need more power than my desktop/laptop can provide?
+After reading [[One-machine parallelism in Python]] (which you should read first unless you're very familiar with it) it's natural to ask: what if I need more power than my desktop/laptop can provide?
 
 This is when it becomes necessary to use multiple machines to distribute the workload of heavy computation. Often this is done on a compute cluster in academia, but sometimes cloud platforms are used as well (which will not be covered here).
 
