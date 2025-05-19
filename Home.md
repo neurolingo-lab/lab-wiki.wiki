@@ -18,3 +18,9 @@ Members of the lab are free to edit this wiki as necessary. Please organize and 
 [[The Unige clusters and how to use them|Unige-Clusters]]
 
 [[Parallelizing your code for the cluster|Cluster-parallelism-in-Python]]
+
+## Literature and Knowledge
+
+[[Key papers for methods]]
+
+[[Key papers for background knowledge]]
