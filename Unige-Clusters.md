@@ -362,7 +362,7 @@ The trick is to essentially build a virtual environment in the `/tmp` directory 
 - **Key caveats:** Cannot port archives between clusters (don't know why), archiving environments with large files like CUDA toolkit libs can make this take up lots of home directory space
 
 ### Step 1: Building a virtual environment
-I've only tested this method with `venv` and `uv venv` (highly recommend the latter for faster package management, [see Astral UV for details](https://docs.astral.sh/uv/)) but it should in principle work with anaconda provided you specify the paths to be the same.
+I've only tested this method with `venv` and `uv venv` (highly recommend the latter for faster package management, [see Astral UV for details](https://docs.astral.sh/uv/)) but it should in principle work with anaconda provided you specify the paths to be the same. If you want to use UV, you will first need to [install Rust](https://www.rust-lang.org/tools/install) on your session. You can then install UV via Cargo by using this command : `cargo install --git https://github.com/astral-sh/uv uv`.
 
 Replace `uv venv` with `venv` if you don't have UV. If you use conda, you will need to create a new conda installation in `/tmp` at this stage.
 
@@ -476,6 +476,45 @@ vact MY_ENV_NAME
 echo "Using python at $(which python)"
 python --version
 ```
+
+## Accessing data on NASAC
+
+### Step 1: Mounting NASAC on the HPC
+
+To access the data, you need to use GIO as described in the [Unige HPC documentation](https://doc.eresearch.unige.ch/hpc/storage_on_hpc#cluster_storage). 
+1. Create a `credentials` file containing:
+
+```
+username=YOURUSERNAME
+domain=isis.unige.ch
+password=YOURPASSWORD
+```
+
+2. Launch `dbus` and mount the NASAC share: 
+
+```bash
+$ dbus-launch bash
+$ gio mount smb://isis.unige.ch/nasac-m2/m-NeuroLingo < path/to/.credentials # feed the credential file to avoid writing them manually each time.
+```
+3. The share will be mounted on `/run/user/your_uid/gvfs/`, You can see if  the mount was successful with `ls /run/user/$UID/gvfs/`. 
+
+### Step 2: Copy data from NASAC
+
+You **should not** run analyses directly on NASAC data. Instead, copy the necessary files to your scratch directory using rsync:
+
+```bash
+$ rsync -ru --progress rsync -ru --progress /run/user/$UID/gvfs/.../data_dir $HOME/scratch/
+```
+The -u flag tells rsync to only copy files that differ between source and destination. Avoid the -a (archive) flag, it will cause errors on Windows-based SMB shares (like the NASAC).
+
+### Step 3: Push results back
+
+After completing your analysis, you can use the same rsync method to copy your results back to NASAC:
+
+```bash
+rsync -ru --progress $HOME/scratch/results_dir /run/user/$UID/gvfs/.../destination/
+```
+
 
 # Getting help
 
