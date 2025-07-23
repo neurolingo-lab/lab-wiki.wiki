@@ -503,7 +503,7 @@ $ gio mount smb://isis.unige.ch/nasac-m2/m-NeuroLingo < path/to/.credentials # f
 You **should not** run analyses directly on NASAC data. Instead, copy the necessary files to your scratch directory using rsync:
 
 ```bash
-$ rsync -ru --progress rsync -ru --progress /run/user/$UID/gvfs/.../data_dir $HOME/scratch/
+$ rsync -ru --progress /run/user/$UID/gvfs/.../data_dir $HOME/scratch/
 ```
 The -u flag tells rsync to only copy files that differ between source and destination. Avoid the -a (archive) flag, it will cause errors on Windows-based SMB shares (like the NASAC).
 
@@ -515,6 +515,28 @@ After completing your analysis, you can use the same rsync method to copy your r
 rsync -ru --progress $HOME/scratch/results_dir /run/user/$UID/gvfs/.../destination/
 ```
 
+### Using an sbatch file
+
+To automatize the data transfer, you can write an sbatch file like in the example script below. You can just invert the source and destination to pull data. 
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=xxx
+#SBATCH --time=00:30:00
+#SBATCH --partition=shared-cpu
+#SBATCH --output=xxx-%j.out
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=16GB
+
+# Define source and destination
+SRC="$HOME/scratch/path/to/data/"
+DEST="/run/user/your_uid/gvfs/smb-share:server=nasac-m2.unige.ch,share=m-neurolingo/path/to/data/"
+
+dbus-launch gio mount smb://nasac-m2.unige.ch/m-NeuroLingo < path/to/.credentials
+rsync -rouP $SRC $DEST # -o to keep ownership info, -P for progress
+```
+Don't forget to run the file with `sbatch`. 
 
 # Getting help
 
