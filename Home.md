@@ -21,6 +21,8 @@ GitHub provides an in-browser editor which allows for editing of rich Markdown t
 [[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
 
 ## Computing resources
+[[Connecting to the lab workstation|Connecting-to-the-shared-compute-workstation]]
+
 [[Parallelizing your code for running on a single computer|One‐machine-parallelism-in-Python]]
 
 [[The Unige clusters and how to use them|Unige-Clusters]]
