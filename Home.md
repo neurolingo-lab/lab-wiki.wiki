@@ -10,7 +10,15 @@ All members of the lab GitHub organization are able to contribute to the wiki. I
 
 GitHub provides an in-browser editor which allows for editing of rich Markdown text pages such as this one. A toolbar is provided for common tasks, or you can [consult the documentation on GitHub's flavor of Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github) for more features as well as interesting add-ins such as [the mermaid chart language for easy diagramming](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams).
 
-**When you add a new page to the wiki, please try and include it on this main page in one of the sections below.** If it doesn't fit in an existing section, feel free to create a new section if you think other articles will eventually end up there. The sidebar is much harder to edit than this page, and it's best not to rely on the sidebar to see what info is available.
+**When you add a new page to the wiki, please try and include it on this main page in one of the sections below.** 
+
+If it doesn't fit in an existing section, feel free to create a new section if you think other articles will eventually end up there. The sidebar is much harder to edit than this page, and it's best not to rely on the sidebar to see what info is available. Links to pages can be added in brief form by looking at the URL (e.g. `https://github.com/neurolingo-lab/lab-wiki/wiki/Connecting-to-the-shared-compute-workstation`) and removing the final part of the path. An example readable-text link would look like:
+
+```markdown
+[[The cost of using the Biotech HNP platform (MEG, MRI, etc.)|Platform-use-and-costs]]
+```
+
+The pipe character `|` separated the displayed link text on the left and the name of the wiki page on the right.
 
 ## Experimental resources
 
