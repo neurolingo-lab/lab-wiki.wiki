@@ -31,7 +31,10 @@ The pipe character `|` separated the displayed link text on the left and the nam
 [[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
 
 ## Computing resources
+
 [[Connecting to the lab workstation|Connecting-to-the-shared-compute-workstation]]
+
+[[Data storage and backups|Data-storage-and-backups]]
 
 [[Parallelizing your code for running on a single computer|One‐machine-parallelism-in-Python]]
 
