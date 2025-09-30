@@ -39,17 +39,14 @@ Install python and package manager (conda **or** uv). Installing any of these tw
 Go inside your repository, then run:
 ```
 uv venv --python 3.10 # choose the python version 
-source .venv/bin/activate 
 ```
 If you are on Linux/MacOS, activate the environment with:
 ```
 source .venv/bin/activate 
-# or for Windows : ./.venv/Scripts/activate.bat 
 ```
 If you are on Windows:
 ```
-source .venv/bin/activate 
-# or for Windows : ./.venv/Scripts/activate.bat 
+./.venv/Scripts/activate.bat 
 ```
 
 ### Installing libraries
