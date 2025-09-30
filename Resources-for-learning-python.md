@@ -38,12 +38,12 @@ Install python and package manager (conda **or** uv). Installing any of these tw
 
 ## Work with Jupyter Notebooks
 
-Install Extensions: Install the Python extension and Jupyter extension from the VS Code marketplace.
-Open or Create Projects: Create a new file and rename it with the .ipynb extension. 
-Make sure to install ipykernel in each environment you want to use with VS code with
+1. Install Extensions: Install the Python extension and Jupyter extension from the VS Code marketplace.
+2. Open or Create Projects: Create a new file and rename it with the .ipynb extension. 
+3. Make sure to install ipykernel in each environment you want to use with VS code with
 
 ```
-uv pip install ipykernel
+uv pip install ipykernel 
 ```
 
 ## Setting up a coding agent in VScode
