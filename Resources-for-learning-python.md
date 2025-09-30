@@ -1,1 +1,43 @@
-To be written
+# Resources
+
+## Interactive courses
+
+* https://exercism.org/tracks/python (fully free)
+* https://www.codecademy.com/learn/learn-python (free)
+* https://app.datacamp.com/ 
+
+## Youtube videos channels
+You should set up a coding environment on your computer first (see next section). 
+
+* FreeCodeCamp
+https://www.youtube.com/watch?v=nLRL_NcnK-4&t=28178s
+
+## Books
+
+Python Crash Course, by Eric Matthes
+* https://drive.google.com/file/d/1Hu_Rd-spILyNWmoBw1HubHWrkmfz0zKh/view
+
+
+# Set up your coding environment
+## Code editor
+
+Install VS Code. 
+https://code.visualstudio.com/download
+
+## Installing python
+
+### Installation
+
+Install python and package manager (conda **or** uv). Installing any of these two includes automatically the installation of python. 
+
+* https://www.anaconda.com/docs/getting-started/miniconda/install
+* https://docs.astral.sh/uv/
+
+### Creating and updating virtual environments 
+
+## Work with Jupyter Notebooks
+
+
+## Setting up a coding agent in VScode
+
+Students have access to GitHub Pro for free. You can use a LLM agent inside VS Code. 
