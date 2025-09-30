@@ -42,7 +42,6 @@ Install Extensions: Install the Python extension and Jupyter extension from the 
 Open or Create Projects: Create a new file and rename it with the .ipynb extension. 
 Make sure to install ipykernel in each environment you want to use with VS code with
 
-bash
 ```
 uv pip install ipykernel
 ```
