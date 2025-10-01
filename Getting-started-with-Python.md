@@ -29,6 +29,16 @@ Python Crash Course, by Eric Matthes
 |:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
 | **Pandas** <br> Data analysis | **Scikit-learn** <br> Machine learning | **os** <br> System utilities | **pathlib** <br> Object-oriented filesystem |
 
+### Neuroimaging libraries
+
+| [![PsychoPy](https://www.psychopy.org/_static/psychopy.png)](https://www.psychopy.org/) | [![MNE-Python](https://mne.tools/stable/_static/mne_logo.svg)](https://mne.tools/stable/index.html) |
+|:---------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------:|
+| **PsychoPy** <br> Experiment builder & stimuli | **MNE-Python** <br> M/EEG, iEEG, fNIRS analysis |
+
+| [![fMRIPrep](https://fmriprep.org/en/stable/_static/logo.png)](https://fmriprep.org/en/stable/) | [![NiLearn](https://nilearn.github.io/stable/_static/nilearn-logo.png)](https://nilearn.github.io/stable/) |
+|:------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------:|
+| **fMRIPrep** <br> fMRI preprocessing | **NiLearn** <br> fMRI analysis & decoding |
+
 # Set up your coding environment
 ## Code editor
 
