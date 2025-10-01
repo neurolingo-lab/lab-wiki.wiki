@@ -21,9 +21,17 @@ Python Crash Course, by Eric Matthes
 
 ## Most important libraries for data science
 
-| [![Numpy](https://.../numpylogo.png)](https://numpy.org) | [![SciPy](https://.../scipy-logo.svg)](https://scipy.org) |
-|:-------------------------------------------------------:|:--------------------------------------------------------:|
-| Numeric | Scientific computing |
+| [![NumPy](https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.png)](https://numpy.org/) | [![SciPy](https://scipy.org/images/logo.svg)](https://scipy.org/) | [![Matplotlib](https://matplotlib.org/_static/logo_light.svg)](https://matplotlib.org/) |
+|:-------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|
+| **NumPy** <br> Arrays & math | **SciPy** <br> Scientific computing | **Matplotlib** <br> Plotting |
+
+| [![Pandas](https://pandas.pydata.org/static/img/pandas_secondary_white.svg)](https://pandas.pydata.org/) | [![Scikit-learn](https://scikit-learn.org/stable/_static/scikit-learn-logo-small.png)](https://scikit-learn.org/stable/) | [![OS](https://img.icons8.com/ios-filled/100/000000/console.png)](https://docs.python.org/3/library/os.html) |
+|:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------:|
+| **Pandas** <br> Data analysis | **Scikit-learn** <br> Machine learning | **os** <br> System utilities |
+
+| [![Pathlib](https://img.icons8.com/ios-filled/100/000000/folder-invoices.png)](https://docs.python.org/3/library/pathlib.html) |
+|:---------------------------------------------------------------------------------------------------------------------------:|
+| **pathlib** <br> Object-oriented filesystem |
 
 # Set up your coding environment
 ## Code editor
