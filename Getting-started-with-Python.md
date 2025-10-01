@@ -21,13 +21,13 @@ Python Crash Course, by Eric Matthes
 
 ## Most important libraries for data science
 
-| [![NumPy](https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.png)](https://numpy.org/) | [![SciPy](https://scipy.org/images/logo.svg)](https://scipy.org/) | [![Matplotlib](https://matplotlib.org/_static/logo_light.svg)](https://matplotlib.org/) |
+| [NumPy](https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.png)](https://numpy.org/) | [SciPy](https://scipy.org/) | [Matplotlib](https://matplotlib.org/) |
 |:-------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|
-| **NumPy** <br> Arrays & math | **SciPy** <br> Scientific computing | **Matplotlib** <br> Plotting |
+| **NumPy** <br> Numeric | **SciPy** <br> Signal processing | **Matplotlib** <br> Plotting |
 
-| [!Pandas](https://pandas.pydata.org/) | [![Scikit-learn](https://scikit-learn.org/stable/_static/scikit-learn-logo-small.png)](https://scikit-learn.org/stable/) | [![OS](https://docs.python.org/3/_static/py.svg)](https://docs.python.org/3/library/os.html) | [![Pathlib](https://img.icons8.com/ios-filled/100/000000/folder-invoices.png)](https://docs.python.org/3/library/pathlib.html) |
+| [Pandas](https://pandas.pydata.org/) | [Scikit-learn](https://scikit-learn.org/stable/) | [OS](https://docs.python.org/3/library/os.html) | [Pathlib](https://docs.python.org/3/library/pathlib.html) |
 |:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
-| <br> Data analysis | **Scikit-learn** <br> Machine learning | **os** <br> System utilities | **pathlib** <br> Object-oriented filesystem |
+| <br> Tables (.csv) | **Scikit-learn** <br> Machine learning | **os** <br> System utilities | **pathlib** <br> File system |
 
 ### Neuroimaging libraries
 
