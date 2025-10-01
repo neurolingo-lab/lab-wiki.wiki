@@ -21,9 +21,9 @@ Python Crash Course, by Eric Matthes
 
 ## Most important libraries for data science
 
-[![Numpy](https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.png)](https://numpy.org/doc/stable/)
-
-[![Matplotlib](https://matplotlib.org/_static/logo2.svg)](https://matplotlib.org/)
+| [![Numpy](https://.../numpylogo.png)](https://numpy.org) | [![SciPy](https://.../scipy-logo.svg)](https://scipy.org) |
+|:-------------------------------------------------------:|:--------------------------------------------------------:|
+| Numeric | Scientific computing |
 
 # Set up your coding environment
 ## Code editor
