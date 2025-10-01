@@ -31,7 +31,7 @@ Python Crash Course, by Eric Matthes
 
 ### Neuroimaging libraries
 
-| [![PsychoPy](https://www.psychopy.org/_static/psychopy.png)](https://www.psychopy.org/) | [![MNE-Python](https://mne.tools/stable/_static/mne_logo.svg)](https://mne.tools/stable/index.html) |
+| [![PsychoPy](https://psychopy.org/_static/psychopy_logotext.png)](https://www.psychopy.org/) | [![MNE-Python](https://mne.tools/stable/_static/mne_logo.svg)](https://mne.tools/stable/index.html) |
 |:---------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------:|
 | **PsychoPy** <br> Experiment builder & stimuli | **MNE-Python** <br> M/EEG, iEEG, fNIRS analysis |
 
