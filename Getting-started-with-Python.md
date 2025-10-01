@@ -21,21 +21,13 @@ Python Crash Course, by Eric Matthes
 
 ## Most important libraries for data science
 
-| [NumPy](https://numpy.org/) | [SciPy](https://scipy.org/) | [Matplotlib](https://matplotlib.org/) |
-|:-------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|
-| <br> Numeric | <br> Signal processing | <br> Plotting |
-
-| [Pandas](https://pandas.pydata.org/) | [Scikit-learn](https://scikit-learn.org/stable/) | [OS](https://docs.python.org/3/library/os.html) | [Pathlib](https://docs.python.org/3/library/pathlib.html) |
-|:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
-| <br> Tables (.csv) | <br> Machine learning | <br> System utilities | <br> File system |
+| [NumPy](https://numpy.org/) <br> Numeric | [SciPy](https://scipy.org/) <br> Signal processing | [Matplotlib](https://matplotlib.org/) <br> Plotting | Pandas](https://pandas.pydata.org/)  <br> Tables (.csv) | [Scikit-learn](https://scikit-learn.org/stable/) <br> Machine learning | [Pathlib](https://docs.python.org/3/library/pathlib.html) <br> File system |
+|:-------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
 
 ### Neuroimaging libraries
 
-| [**PsychoPy**](https://www.psychopy.org/) <br> Experiment builder & stimuli | [**MNE-Python**](https://mne.tools/stable/index.html) <br> M/EEG, iEEG, fNIRS analysis |
-|:---------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------:|
-
-| [**fMRIPrep**](https://fmriprep.org/en/stable/) <br> fMRI preprocessing | [**NiLearn**](https://nilearn.github.io/stable/) <br> fMRI analysis & decoding |
-|:-------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------:|
+| [**PsychoPy**](https://www.psychopy.org/) <br> Experiment builder & stimuli | [**MNE-Python**](https://mne.tools/stable/index.html) <br> M/EEG, iEEG, fNIRS analysis | [**fMRIPrep**](https://fmriprep.org/en/stable/) <br> fMRI preprocessing | [**NiLearn**](https://nilearn.github.io/stable/) <br> fMRI analysis & decoding |
+|:---------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------:|
 
 # Set up your coding environment
 ## Code editor
