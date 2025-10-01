@@ -31,13 +31,11 @@ Python Crash Course, by Eric Matthes
 
 ### Neuroimaging libraries
 
-| [![PsychoPy](https://psychopy.org/_static/psychopy_logotext.png)](https://www.psychopy.org/) | [![MNE-Python](https://mne.tools/stable/_static/mne_logo.svg)](https://mne.tools/stable/index.html) |
-|:---------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------:|
-| **PsychoPy** <br> Experiment builder & stimuli | **MNE-Python** <br> M/EEG, iEEG, fNIRS analysis |
+| [**PsychoPy**](https://www.psychopy.org/) <br> Experiment builder & stimuli | [**MNE-Python**](https://mne.tools/stable/index.html) <br> M/EEG, iEEG, fNIRS analysis |
+|:---------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------:|
 
-| [![fMRIPrep](https://fmriprep.org/en/stable/_static/logo.png)](https://fmriprep.org/en/stable/) | [![NiLearn](https://nilearn.github.io/stable/_static/nilearn-logo.png)](https://nilearn.github.io/stable/) |
-|:------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------:|
-| **fMRIPrep** <br> fMRI preprocessing | **NiLearn** <br> fMRI analysis & decoding |
+| [**fMRIPrep**](https://fmriprep.org/en/stable/) <br> fMRI preprocessing | [**NiLearn**](https://nilearn.github.io/stable/) <br> fMRI analysis & decoding |
+|:-------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------:|
 
 # Set up your coding environment
 ## Code editor
