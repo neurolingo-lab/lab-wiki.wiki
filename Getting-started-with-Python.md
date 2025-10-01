@@ -19,6 +19,12 @@ Python Crash Course, by Eric Matthes
 * https://drive.google.com/file/d/1Hu_Rd-spILyNWmoBw1HubHWrkmfz0zKh/view
 
 
+## Most important libraries for data science
+
+[![Numpy](https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.png)](https://numpy.org/doc/stable/)
+
+[![Matplotlib](https://matplotlib.org/_static/logo2.svg)](https://matplotlib.org/)
+
 # Set up your coding environment
 ## Code editor
 
