@@ -2,7 +2,7 @@
 
 **MEMORY: neurobiology**
 
-Hippocampus & Memory by PsychExplained [YouTube](https://youtu.be/51pPsbV-e9s?si=rIXWmBdAj3piS2C3) - intro to the hippocampus role in memory formation and consolidation; intro to spatial memory & cognitive maps********``********
+Hippocampus & Memory by PsychExplained [YouTube](https://youtu.be/51pPsbV-e9s?si=rIXWmBdAj3piS2C3) - intro to the hippocampus role in memory formation and consolidation; intro to spatial memory & cognitive maps
 
 Colgin, L. L. (2016). Rhythms of the hippocampal network. Nature Reviews Neuroscience, 17(4), 239-249. [link](https://www.nature.com/articles/nrn.2016.21)
 
