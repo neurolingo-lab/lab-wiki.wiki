@@ -1,6 +1,6 @@
 
 
-Memory: neurobiology
+**MEMORY: neurobiology**
 
 Hippocampus & Memory by PsychExplained [YouTube](https://youtu.be/51pPsbV-e9s?si=rIXWmBdAj3piS2C3) - intro to the hippocampus role in memory formation and consolidation; intro to spatial memory & cognitive maps********``********
 
