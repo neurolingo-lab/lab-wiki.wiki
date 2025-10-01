@@ -21,13 +21,13 @@ Python Crash Course, by Eric Matthes
 
 ## Most important libraries for data science
 
-| [NumPy](https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.png)](https://numpy.org/) | [SciPy](https://scipy.org/) | [Matplotlib](https://matplotlib.org/) |
+| [NumPy](https://numpy.org/) | [SciPy](https://scipy.org/) | [Matplotlib](https://matplotlib.org/) |
 |:-------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|
-| **NumPy** <br> Numeric | **SciPy** <br> Signal processing | **Matplotlib** <br> Plotting |
+| <br> Numeric | <br> Signal processing | <br> Plotting |
 
 | [Pandas](https://pandas.pydata.org/) | [Scikit-learn](https://scikit-learn.org/stable/) | [OS](https://docs.python.org/3/library/os.html) | [Pathlib](https://docs.python.org/3/library/pathlib.html) |
 |:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
-| <br> Tables (.csv) | **Scikit-learn** <br> Machine learning | **os** <br> System utilities | **pathlib** <br> File system |
+| <br> Tables (.csv) | <br> Machine learning | <br> System utilities | <br> File system |
 
 ### Neuroimaging libraries
 
