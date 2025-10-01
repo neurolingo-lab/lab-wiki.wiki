@@ -44,6 +44,8 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 ## Literature and Knowledge
 
+[[Getting started with Python]]
+
 [[Key papers for methods]]
 
 [[Key papers for background knowledge]]
