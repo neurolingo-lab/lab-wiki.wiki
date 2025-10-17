@@ -70,3 +70,6 @@ The playlists below come from [Mike X Cohen](https://www.youtube.com/@mikexcohen
 1. **Temporal resolution vs precision (pre and post convolution)**: Convolution changes temporal precision; interpret timing carefully.
 1. **Separating phase-locked and non-phase-locked power**: Decompose evoked vs induced components.
 1. **Edge effects, buffer zones, and epoch length**: Convolution introduces edges; use buffers and appropriate epoch durations.
+
+
+[Video of Neural signal processing and analysis](https://github.com/neurolingo-lab/lab-wiki/wiki/Video-youtube-of-Neural-signal-processing-and-analysis)
