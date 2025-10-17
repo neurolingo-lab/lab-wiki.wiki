@@ -2,7 +2,8 @@
 
 # Video channel
 
-The playlists below come from [Mike X Cohen](https://www.youtube.com/@mikexcohen1)’s YouTube channel. For each playlist, you’ll find the main points of each video. It meant to be watched in the order, it's followed the beginner to more advanced topic.
+The playlists below come from [Mike X Cohen](https://www.youtube.com/@mikexcohen1)’s YouTube channel. For each playlist, you’ll find the main points of each video. It is meant to be watched in order, progressing from beginner to more advanced topics. Most examples use EEG, but the math and logic apply to MEG.
+
 
 ## Playlist 1: Neuroscience Time Series Analysis (“[NEW ANTS #1](https://www.youtube.com/playlist?list=PLn0OLiymPak0t1moK3sn4Sl1seXlEOPHT)”)
 
@@ -11,7 +12,8 @@ The playlists below come from [Mike X Cohen](https://www.youtube.com/@mikexcohen
 1. **Neuroscience as source separation**: EEG/MEG recordings are mixtures of many overlapping signals. The core challenge is to separate meaningful neural sources from noise and artifacts.
 
 1. **Origin, significance, and interpretation of EEG**: EEG reflects summed postsynaptic potentials from large neuronal populations. Knowing its biophysics sets realistic limits on interpretation.
-1. **Overview of preprocessing steps**: Filtering, referencing, and artifact rejection clean raw data before analysis. Look at [[MEG data preprocessing pipeline|MEG-data-preprocessing-pipeline]] for an overview of the preprocessing MEG data that go through the basic sensor-space cleaning steps, then outline the preparation for source-space setup.
+1. **Overview of preprocessing steps**: Filtering, referencing, and artifact rejection clean raw data before analysis.      
+Look at [[MEG data preprocessing pipeline|MEG-data-preprocessing-pipeline]] for an overview of the preprocessing MEG data that go through the basic sensor-space cleaning steps, then outline the preparation for source-space setup.
 1. **Signal artifacts (not) to worry about**: Not all artifacts matter equally; eye blinks and muscle activity need careful handling.
 1. **Topographical mapping**: Scalp maps reveal spatial patterns but reflect sensor-level mixtures, not direct sources.
 1. **Time-domain analyses (ERPs)**: ERPs expose time-locked responses; averaging hides trial-to-trial variability.
