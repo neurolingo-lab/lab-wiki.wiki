@@ -49,3 +49,5 @@ The pipe character `|` separated the displayed link text on the left and the nam
 [[Key papers for methods]]
 
 [[Key papers for background knowledge]]
+
+[[Video on Neural signal processing and analysis|Video-youtube-of-Neural-signal-processing-and-analysis]]
