@@ -72,4 +72,3 @@ The playlists below come from [Mike X Cohen](https://www.youtube.com/@mikexcohen
 1. **Edge effects, buffer zones, and epoch length**: Convolution introduces edges; use buffers and appropriate epoch durations.
 
 
-[Video of Neural signal processing and analysis](https://github.com/neurolingo-lab/lab-wiki/wiki/Video-youtube-of-Neural-signal-processing-and-analysis)
