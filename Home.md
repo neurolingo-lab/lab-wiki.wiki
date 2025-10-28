@@ -50,4 +50,4 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 [[Key papers for background knowledge]]
 
-[[Tutorial on Neural signal processing and analysis|Neural-signal-processing-and-analysis-tuotrial]]
+[[Tutorial on Neural signal processing and analysis|Neural-signal-processing-and-analysis-tutorial]]
