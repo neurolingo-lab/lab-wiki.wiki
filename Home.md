@@ -26,6 +26,8 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 [[Ethics approval for non-clinical M/EEG|Getting-ethics-approval-for-non‐clinical-MEEG]]
 
+[[Participant payment for experiment|participant-payement]]
+
 [[Timings and technical details of the MEG at HNP | Timings-and-technical-details-on-the-MEG]]
 
 [[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
