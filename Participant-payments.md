@@ -1,4 +1,4 @@
-# Steps to pay the experimental participants
+# How to handle participant payments
 
 _**If you have any question ask Sara. She will help you !**_
 
