@@ -1,4 +1,4 @@
-This tutorial helps beginners set up a coding environment on their computer. It walks through the essential steps in a simple, beginner-friendly way. Feel free to update this setup as you learn new tricks, discover better tools, or refine your workflow. 
+This tutorial helps beginners set up a coding environment on their computer. It walks through the essential steps in a simple, beginner-friendly way. Feel free to update this setup as you learn new tricks, discover better tools/resources, or refine your workflow. 
 
 # Set up your coding environment
 
