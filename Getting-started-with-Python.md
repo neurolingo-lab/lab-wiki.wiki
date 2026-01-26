@@ -1,4 +1,5 @@
-Work in progress
+This tutorial helps beginners set up a coding environment on their computer. It walks through the essential steps in a simple, beginner-friendly way. Feel free to update this setup as you learn new tricks, discover better tools, or refine your workflow. 
+
 # Set up your coding environment
 
 ## Installing a code editor
@@ -55,13 +56,12 @@ uv pip install pandas numpy matplotlib
 ```
 
 ## Running your first Python file. 
-To be completed. 
 
 In VS Code, open the Extensions panel on the left, search for “Python,” and install the official extension by Microsoft.
 Then restart VS Code to activate it.
 
 Go to **File** -> **Open folder** and select your repository (the folder where you created your virtual environment).
-Create a new file with Cmd + N (MacOS) or Ctrl + N (Windows/Linux), then save it as test.py in your project folder.
+Create a new file with Cmd + N (MacOS) or Ctrl + N (Windows/Linux), then save it as `test.py` in your project folder.
 
 Write a simple test script
 ```
@@ -89,27 +89,31 @@ Click the **Run** button on the top-right corner. Make sure the correct Python i
 If you see `Imports worked successfully!` in the terminal output, your basic Python setup is complete.
 
 ## Work with Jupyter Notebooks
+1. **Install extensions**  
+   From the VS Code Marketplace, install the **Python** and **Jupyter** extensions.
 
-1. Install Extensions: Install the Python extension and Jupyter extension from the VS Code marketplace.
-2. Open or Create Projects: Create a new file and name it with `.ipynb` extension. 
-3. Make sure to install ipykernel in each environment you want to use with VS code with
+2. **Create a notebook**  
+   Create a new file and save it with the `.ipynb` extension.
+
+3. **Install a kernel for your environment**  
+   In each Python environment you want to use with VS Code, install `ipykernel`:
 
 ```
 uv pip install ipykernel 
 ```
-
-4. Select Kernel -> name of your project. 
+4. **Select the kernel**  
+In the notebook, choose **Select Kernel** and pick the environment associated with your project.
 
 # Resources
 
 ## Interactive courses
 
 * https://exercism.org/tracks/python (fully free)
-* https://www.codecademy.com/learn/learn-python (free)
-* https://app.datacamp.com/ 
+* https://www.codecademy.com/learn/learn-python (some courses are free, full track requires payment)
+* https://app.datacamp.com/ (some courses are free, full track requires payment)
 
 ## Youtube videos channels
-You should set up a coding environment on your computer first (see next section). 
+You should set up a coding environment on your computer first (see above). 
 
 * FreeCodeCamp
 https://www.youtube.com/watch?v=nLRL_NcnK-4&t=28178s
