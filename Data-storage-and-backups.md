@@ -19,7 +19,9 @@ Network-attached storage has many advantages and is a good option for **storing 
 
 However it is worth noting several disadvantages to using NAS:
  - Compared to a physically-attached storage device like a hard drive the **storage access speed is much slower**. Local drives have speed ranging from 160 MB/s (Hard disk) to 5-10 GB/s (High-performance solid-state drives). NAS is limited by your internet connection, with a pratical maximum of ~120 MB/s when connected via ethernet cable and between 20 and 80 MB/s on WiFi. 
- - **Mounting of network volumes is not persistent between boots**, normally, and you must mount the network drive at each start-up or whenever you lose internet connection
+ - **Mounting of network volumes is not persistent between boots**, normally, and you must mount the network drive at each start-up or whenever you lose internet connection.
+
+How to mount the lab NAS on MacOS: (on UNIGE network) in Finder, click on "Go" in the menu, and select "Connect to Server." Enter the NAS address: smb://nasac-m2/m-NeuroLingo
 
  ### Local storage
 
