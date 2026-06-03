@@ -46,6 +46,8 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 ## Literature and Knowledge
 
+[Who to ask for getting set-up on the lab systems](https://github.com/neurolingo-lab/lab-wiki/wiki/Who-to-ask-for)
+
 [[Getting started with Python]]
 
 [[Key papers for methods]]
