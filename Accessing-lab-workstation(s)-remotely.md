@@ -130,6 +130,31 @@ If you want to **connect on campus**, you can connect to `{MACHINE_IP_ADDRESS}:5
 If you want to **connect outside campus** and have the tunnel set up, you will connect to `localhost:5095` instead. You will then also be prompted for your username and password.
 
 
+## Mounting the NASAC on your session
+
+First create a documents to store your UNIGE credentials:
+
+```
+nano .credentials_nasac # create and edit file
+
+# the content should be organized like this:
+username=yourUNIGEshortname
+domain=isis.unige.ch
+password=xxx
+
+```
+(Optional) create a directory for the mount
+
+```
+mkdir ~/data
+```
+
+Mount the NAS using this command
+
+```
+sudo mount -t cifs -o rw,vers=3.0,credentials=/home/PATH/TO/.credentials_nasac //nasac-m2.unige.ch/m-NeuroLingo /home/PATH/TO/DATA
+```
+
 
 
 
