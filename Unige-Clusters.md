@@ -38,7 +38,7 @@ The official cluster documentation can be found [at the Unige HPC docs website](
 
 You can also learn about specific commands using the `man` linux command. This is a general tool to read the `man`ual for any given linux command. For example, to read the manual for the `sbatch` command you would type `man sbatch` into the terminal.
 
-**NOTE:** Right now all Unige clusters are *free to use for all Unige groups*, but this will be changing in the near future. Beginning January 2025 we will need to pay a small amount (<0.02 CHF/core-hour) to use the clusters. This means that you should be deliberate about how you use the clusters, and try not to waste resources!
+**NOTE:** Since January 2025 cluster usage is billed to the lab (about 0.016 CHF per core-hour equivalent, beyond a free yearly allocation). Billing is based on the cores, memory and GPUs you *request*, so be deliberate about how you use the clusters and try not to waste resources. See [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]] for how billing works and how to check the lab's usage.
 
 ## Why bother with the cluster?
 

@@ -32,9 +32,21 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 [[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
 
+## Working on remote machines
+
+[[SSH and mosh: logging into remote machines (keys, config, tmux)|SSH-and-mosh]]
+
+[[Your .bashrc: make every terminal work for you|Customizing-your-bashrc]]
+
+[[Editing files remotely: nano/vim, git, rsub for Sublime Text|Editing-files-remotely]]
+
+[[Sharing the workstation: htop, nice, and talking to each other|Sharing-a-machine-htop-and-nice]]
+
 ## Computing resources
 
 [[Connecting to the lab workstation|Connecting-to-the-shared-compute-workstation]]
+
+[[Accessing the lab workstation remotely (VPN, jump host, remote desktop, NAS)|Accessing-lab-workstation(s)-remotely]]
 
 [[Data storage and backups|Data-storage-and-backups]]
 
@@ -43,6 +55,8 @@ The pipe character `|` separated the displayed link text on the left and the nam
 [[The Unige clusters and how to use them|Unige-Clusters]]
 
 [[Parallelizing your code for the cluster|Cluster-parallelism-in-Python]]
+
+[[Cluster usage: running many jobs from bash, and billing|Cluster-usage-jobs-and-billing]]
 
 ## Literature and Knowledge
 
