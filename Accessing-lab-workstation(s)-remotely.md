@@ -24,13 +24,15 @@ The workstations are meant for workloads which are too heavy to run on a laptop,
 
 2. **Admin rights on the machine are a privilege, not a right**. You will be able to install whatever software you like on the machine as all users have `sudo` rights, and can therefore use package managers (`apt`, `snap`, etc.) freely. You should ask yourself before running any `sudo` command _"Do I know how this will affect other users, and do I know how to undo it?"_, since sometimes breaking the machine's OS can require hours or days of fixing. If you are unsure of the answer to this question ask the workstation maintainer (currently Berk).
 
-3. **Know what resources you are using, and be courteous to other users**. Before you run a job that could take several days, think about whether others will need to use the workstation and whether your job will completely use all of the resources. This is a good time to learn exactly how much memory, CPU, and GPU you are currently using with your jobs as well, so that down the line you can optimize your jobs on the cluster to use only what you need. (**You can check a running job's usage with `htop` to see how much CPU/Memory it's using (click on the column in the command output to sort by that value), and you can check GPU usage with `nvidia-smi` under the Usage/Cap column)
+3. **Know what resources you are using, and be courteous to other users**. Before you run a job that could take several days, think about whether others will need to use the workstation and whether your job will completely use all of the resources. This is a good time to learn exactly how much memory, CPU, and GPU you are currently using with your jobs as well, so that down the line you can optimize your jobs on the cluster to use only what you need. (**You can check a running job's usage with `htop` to see how much CPU/Memory it's using (click on the column in the command output to sort by that value), and you can check GPU usage with `nvidia-smi` under the Usage/Cap column). See [[Sharing the workstation: htop, nice, and talking to each other|Sharing-a-machine-htop-and-nice]] for how to read `htop`, limit threads, and use `nice`.
 
 4. **Try to fix problems yourself before asking a maintainer**. If you run into issues of software not working, you should give your best effort to solve the problem by googling the error, problem, or crash thoroughly before asking for help. Often copy/pasting the error output along with a few keywords such as the software in question is enough to find a good solution. On the other hand **if you find a solution that requires you to install/remove packages, ask a maintainer first.**
 
 Respecting these rules will reduce 90%+ of the problems we will have with the machine. Please read them carefully!
 
 ## Connecting via SSH (terminal access, data transfer)
+
+> New to SSH? [[SSH and mosh|SSH-and-mosh]] covers keys, the `~/.ssh/config` file, `rsync`, `tmux` and `mosh`. To edit code on the workstation from your laptop, see [[Editing files remotely|Editing-files-remotely]].
 
 ### Requirements
 

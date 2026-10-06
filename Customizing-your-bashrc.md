@@ -26,8 +26,14 @@ On macOS the default shell is zsh: the equivalent file is `~/.zshrc`. Most of th
 
 Two consequences worth knowing:
 
-- **SLURM batch scripts** starting with `#!/bin/bash` are non-interactive and do not read your `.bashrc`. Put what the job needs (`module load`, `export ...`) in the job script itself, which also makes it reproducible for others.
-- The default Ubuntu `.bashrc` stops early for non-interactive shells. Add your settings **below** that block (anywhere after the first lines is fine).
+- **`.bashrc` is also read by non-interactive SSH commands** (`ssh host cmd`, `scp`, `rsync`, `git` over SSH): bash sources it when started by the SSH daemon ([bash manual, "Invoked by remote shell daemon"](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)). Anything that prints text or uses `bind` there can break `scp`/`rsync` or spam warnings. Ubuntu's default `.bashrc` (the workstation) starts with a guard that stops early in that case; on the clusters, add it yourself as the **first line**:
+
+  ```bash
+  [[ $- == *i* ]] || return     # not interactive: stop here
+  ```
+
+  and put your settings below it. **Exception:** if a job script does `source ~/.bashrc` to get your functions (as in the archive trick on [[The Unige clusters|Unige-Clusters]]), the guard makes it return immediately. Put those functions in a separate file, e.g. `~/.bash_functions`, and `source` that file both from `.bashrc` and from the job script.
+- **SLURM batch scripts** starting with `#!/bin/bash` don't read your `.bashrc`, but by default they **inherit the environment of the shell you submit from** (`sbatch --export=ALL`, [Slurm doc](https://slurm.schedmd.com/sbatch.html#OPT_export)). So a job may work only because of something you happened to `export` before submitting. Put what the job needs (`module load`, `export ...`) in the job script itself; that also makes it reproducible for others. See also [[Unige clusters: conda environments in batch scripts|Unige-Clusters]].
 
 ## What's worth putting in there
 
@@ -77,7 +83,7 @@ alias gl='git log --oneline --graph --decorate -20'
 
 # SLURM (clusters only)
 alias sq='squeue -u $USER -o "%.10i %.20j %.8T %.10M %.6C %.8m %R"'
-alias usage='ug_slurm_usage_per_user --pi kazanina --all-users --aggregate'
+# lab billing since Dec 1st: copy the `labusage` function from the "Cluster usage" wiki page
 ```
 
 ### 4. Small functions
@@ -114,19 +120,24 @@ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 
 See [[Sharing the workstation: htop, nice, and etiquette|Sharing-a-machine-htop-and-nice]] for why the thread limit matters.
 
-We use [uv](https://docs.astral.sh/uv/) to manage Python environments. Its installer adds a line to your `.bashrc` automatically. On the clusters, your home quota is small and uv's package cache grows quickly, so point the cache at scratch:
+We use [uv](https://docs.astral.sh/uv/) to manage Python environments (see [[Getting started with Python|Getting-started-with-Python]]). Its installer may edit your shell profile to put `~/.local/bin` on your `PATH` ([uv installation doc](https://docs.astral.sh/uv/getting-started/installation/)); the `export PATH` line above does the same explicitly. uv's package cache (`~/.cache/uv`) can grow to many GB: run `uv cache prune` from time to time. Keep the cache on the same filesystem as your environments, otherwise uv has to copy files instead of linking them ([uv cache doc](https://docs.astral.sh/uv/concepts/cache/)).
+
+### 6. Machine-specific blocks
+
+The `case "$(hostname)"` pattern used for the prompt lets you keep **one** `.bashrc` for all machines (e.g. in a personal git repo) and switch behaviour per host:
 
 ```bash
 case "$(hostname)" in
     *baobab*|*yggdrasil*|*bamboo*)
-        export UV_CACHE_DIR="$HOME/scratch/.cache/uv"
+        alias sq='squeue -u $USER -o "%.10i %.20j %.8T %.10M %.6C %.8m %R"'
+        ;;
+    *)
+        export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
         ;;
 esac
 ```
 
-### 6. Machine-specific blocks
-
-The `case "$(hostname)"` pattern above lets you keep **one** `.bashrc` for all machines (e.g. in a personal git repo) and switch behaviour per host.
+For cluster-specific shortcuts that unpack archived Python environments, see the `.bashrc` aliases and functions in [[The Unige clusters|Unige-Clusters]] (section *Using archives for faster python loading*).
 
 ## Keep it in sync across machines
 
@@ -139,7 +150,15 @@ rsync -av ~/.bashrc neurolingo:~/
 
 or keep your dotfiles in a small private git repository and `git pull` on each machine (see [[Editing files remotely|Editing-files-remotely]]).
 
-## Further reading
+## See also
+
+- [[SSH and mosh|SSH-and-mosh]]: connecting to the machines this `.bashrc` lives on
+- [[Sharing the workstation: htop, nice|Sharing-a-machine-htop-and-nice]]: why the thread-limit defaults matter
+- [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: the `labusage` function for checking the lab's cluster bill
+
+## References
 
 - Bash manual, startup files: <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html>
-- Prompt colour codes: <https://wiki.archlinux.org/title/Bash/Prompt_customization>
+- Bash manual, prompt escapes (`\u`, `\h`, `\w`, `\[ \]`): <https://www.gnu.org/software/bash/manual/html_node/Controlling-the-Prompt.html>
+- Prompt colour codes with examples: <https://wiki.archlinux.org/title/Bash/Prompt_customization>
+- Slurm `sbatch --export`: <https://slurm.schedmd.com/sbatch.html#OPT_export>

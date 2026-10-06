@@ -39,9 +39,9 @@ How to mount the lab NAS on Windows: (on UNIGE network) in File explorer, click 
 
  The Unige clusters have two storage systems: The home directory (`$HOME` in the bash terminal) and the scratch directory (mounted at `/srv/beegfs/scratch/users/[FIRST_LETTER_OF_YOUR_USERNAME]/$USER`). Both are network file systems but have high-speed data links to each cluster node, allowing for fast access compared to normal NAS.
 
- The home directory is regularly backed up, and is also where you start whenever connecting via SSH. The home directory has a storage limit of ~200 GB (check with cluster documentation) which you should not exceed.
+ The home directory is regularly backed up, and is also where you start whenever connecting via SSH. The home directory has a storage limit of 1 TB per user ([Unige storage doc](https://doc.eresearch.unige.ch/hpc/storage_on_hpc)) which you should not exceed.
  
- The scratch directory **is not backed up**, but has no hard upper limit on storage. It is intended for temporary storage of intermediate files in computation. You must manually transfer data out of scratch to back it up.
+ The scratch directory **is not backed up**, but has no hard upper limit on storage. It is intended for temporary storage of intermediate files in computation. You must manually transfer data out of scratch to back it up. **Files not accessed for 3 months are deleted automatically** ([Unige storage doc](https://doc.eresearch.unige.ch/hpc/storage_on_hpc)).
 
  You can mount the NASAC on clusters, as [described in the cluster documentation](https://doc.eresearch.unige.ch/hpc/storage_on_hpc#access_external_storage), however the same caveats as when using it on other machines apply. It is a slow file system and usually it is best to transfer files to home or scratch before running jobs.
 
@@ -51,7 +51,7 @@ How to mount the lab NAS on Windows: (on UNIGE network) in File explorer, click 
 
  Transferring data between local storage and the NASAC is platform-specific and manual. In Window/Mac/Linux it is always possible, once the NASAC is mounted, to copy files between them using the file browser. However many useful *NIX specific tools exist for file transfer as well. 
 
- I recommend using `rsync`, a robust file transfer utility with support for both network transfers (similar to `scp`) and local transfers. `rsync` allows for more advanced operations as compared to other terminal utilites such as `cp`, such as only transferring files to the destination if they do not exist there, or the source has a newer version. Additionally the `--include` and `--exclude` flags allow for transferring only files with specific extensions while preserving directory structure. Look at the man page for the command if interested.
+ I recommend using `rsync`, a robust file transfer utility with support for both network transfers (similar to `scp`) and local transfers. `rsync` allows for more advanced operations as compared to other terminal utilites such as `cp`, such as only transferring files to the destination if they do not exist there, or the source has a newer version. Additionally the `--include` and `--exclude` flags allow for transferring only files with specific extensions while preserving directory structure. Look at the man page for the command if interested, or the short `rsync` intro in [[SSH and mosh|SSH-and-mosh]].
 
  When using the cluster, backing up to the NASAC can take quite a long time. I strongly recommend writing a batch script which uses `rsync` and launching a job to perform that copy operation.
 

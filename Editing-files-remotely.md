@@ -98,7 +98,7 @@ ssh neurolingo        # must be a new connection, so the RemoteForward is active
 rsub analysis.py      # opens in Sublime on your laptop; Ctrl/Cmd+S saves to the workstation
 ```
 
-> **Why your own port on the workstation?** The default rsub port (52698) is the same for everyone. If two lab members are connected with the default port, the second forward fails (with only a one-line warning at login) and **`rsub` opens that person's files in the other person's Sublime**. A personal port avoids this. On the clusters the same applies, with many more users.
+> **Why your own port on the workstation?** The default rsub port (52698) is the same for everyone. If two lab members are connected with the default port, the second person's forward fails (with only a one-line warning at login) and **their `rsub` sends the file to the first person's Sublime**. A personal port avoids this (the RemoteSubl README makes the same recommendation for shared servers). On the clusters the same applies, with many more users. The Python `rmate` reads the port from `RMATE_PORT` (or `rmate -p PORT`).
 
 Troubleshooting:
 
@@ -108,11 +108,21 @@ Troubleshooting:
 
 ## Alternatives
 
-- **VS Code Remote-SSH** opens a whole remote folder in VS Code (file tree, terminal, debugger, Jupyter). Very comfortable on the workstation. On the cluster, run it only against a compute node allocation, not the login node, since its server process uses noticeable CPU and RAM. See the Unige HPC doc for OpenOnDemand's browser VS Code: <https://doc.eresearch.unige.ch/hpc/how_to_use_openondemand>.
+- **VS Code Remote-SSH** opens a whole remote folder in VS Code (file tree, terminal, debugger, Jupyter). Very comfortable on the workstation (VS Code setup: [[Getting started with Python|Getting-started-with-Python]]). Avoid leaving it attached to a cluster login node: its server process uses noticeable CPU and RAM on a machine shared by everyone.
+- **OpenOnDemand** (all three clusters) gives JupyterLab and a remote desktop in your browser, running on a compute node: <https://doc.eresearch.unige.ch/hpc/how_to_use_openondemand>. See also [[The Unige clusters|Unige-Clusters]].
 - **sshfs** mounts a remote folder on your laptop. Convenient, but slow and fragile on unstable connections.
 
-## Further reading
+## See also
 
-- RemoteSubl: <https://github.com/randy3k/RemoteSubl>
-- rmate (Python version, installed above): <https://pypi.org/project/rmate/>
+- [[SSH and mosh|SSH-and-mosh]]: the `~/.ssh/config` aliases (`neurolingo`, `baobab`) used above
+- [[Your .bashrc|Customizing-your-bashrc]]: where `EDITOR`, `RMATE_PORT` and aliases live
+- [[Tips and tricks for coding in Python|Tips-and-Tricks-for-coding-in-Python]]: uv projects (`pyproject.toml`, `uv add`)
+- [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]: run what you pulled with `nice` and sensible thread limits
+- [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: the same git + uv workflow inside SLURM job scripts
+
+## References
+
+- RemoteSubl (Sublime package, port and multi-user notes): <https://github.com/randy3k/RemoteSubl>
+- rmate, Python version installed above: <https://pypi.org/project/rmate/>
+- uv projects and `uv sync`: <https://docs.astral.sh/uv/concepts/projects/>
 - Pro Git book (free): <https://git-scm.com/book>

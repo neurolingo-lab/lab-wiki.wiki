@@ -149,6 +149,8 @@ python myscript.py ${SLURM_ARRAY_TASK_ID} 2000 ./mydata.pkl
 
 The third line, `--array=0-4`, tells SLURM that we want 5 jobs with indexes 0, 1, 2, 3, and 4. Each of these jobs will have access to the bash environment variable `SLURM_ARRAY_TASK_ID` which tells them which number they are in the array. We can use this array to processes each chunk, then.
 
+> More array patterns (one task per subject from a `subjects.txt` file, throttling with `%10`, re-running failed tasks, chaining a group analysis with `--dependency`) and what each job costs: [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]].
+
 All we need to do now is run this batch script:
 
 ```bash

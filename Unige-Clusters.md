@@ -188,6 +188,8 @@ In the second case you are now staring into the abyss. This is kind of like the 
 
 ### How to run jobs on the cluster with job scripts
 
+> For ready-to-use bash patterns (job arrays over subjects, parameter grids, dependencies), partition time limits and **billing**, see [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]].
+
 To run a job on the cluster you will need to:
  - Write a script that you want to run on the cluster
  - Write a **job script** that tells the scheduler how to run your script
@@ -272,7 +274,7 @@ A new and experimental feature on the cluster is a service called "OpenOnDemand"
 
 [The documentation for using the service is here](https://doc.eresearch.unige.ch/hpc/how_to_use_openondemand)
 
-And you can access the service at [the OOD host for Baobab, which is the only cluster that has implemented it.](https://openondemand.baobab.hpc.unige.ch). Note that you will need to log in with your Unige account.
+OpenOnDemand is now available on all three clusters: [Baobab](https://openondemand.baobab.hpc.unige.ch), [Bamboo](https://openondemand.bamboo.hpc.unige.ch) and [Yggdrasil](https://openondemand.yggdrasil.hpc.unige.ch). Note that you will need to log in with your Unige account (via SWITCH edu-ID).
 
 If you are completely new to the cluster but only need to run a single job with more CPU/Memory than you would usually have access to, this could be a nice option to keep a familiar desktop environment while getting what you need.
 
@@ -362,7 +364,7 @@ The trick is to essentially build a virtual environment in the `/tmp` directory 
 - **Key caveats:** Cannot port archives between clusters (don't know why), archiving environments with large files like CUDA toolkit libs can make this take up lots of home directory space
 
 ### Step 1: Building a virtual environment
-I've only tested this method with `venv` and `uv venv` (highly recommend the latter for faster package management, [see Astral UV for details](https://docs.astral.sh/uv/)) but it should in principle work with anaconda provided you specify the paths to be the same. If you want to use UV, you will first need to [install Rust](https://www.rust-lang.org/tools/install) on your session. You can then install UV via Cargo by using this command : `cargo install --git https://github.com/astral-sh/uv uv`.
+I've only tested this method with `venv` and `uv venv` (highly recommend the latter for faster package management, [see Astral UV for details](https://docs.astral.sh/uv/)) but it should in principle work with anaconda provided you specify the paths to be the same. If you want to use UV, you will first need to [install Rust](https://www.rust-lang.org/tools/install) on your session. You can then install UV via Cargo by using this command : `cargo install --git https://github.com/astral-sh/uv uv`. (Simpler: the [official standalone installer](https://docs.astral.sh/uv/getting-started/installation/) `curl -LsSf https://astral.sh/uv/install.sh | sh` needs no Rust, see [[Cluster usage|Cluster-usage-jobs-and-billing]].)
 
 Replace `uv venv` with `venv` if you don't have UV. If you use conda, you will need to create a new conda installation in `/tmp` at this stage.
 
@@ -401,7 +403,7 @@ Installing new packages and modifying the environment is very simple: If you are
 
 ### Handy alias and shortcut commands: Only one environment
 
-You can use a set of simple aliases `.bashrc` to speed up the process of doing the above for virtual environments. These work if you have a single environment that you use for everything on the cluster. If you have multiple environments you'll need the functions in the next section. Make sure to change the environment and file names!
+You can use a set of simple aliases in your `.bashrc` (how it works: [[Your .bashrc|Customizing-your-bashrc]]) to speed up the process of doing the above for virtual environments. These work if you have a single environment that you use for everything on the cluster. If you have multiple environments you'll need the functions in the next section. Make sure to change the environment and file names!
 
 ```bash
 alias vpack="7z a -mx0 $HOME/MY_ENV_NAME.7z /tmp/MY_ENV_NAME/"
@@ -471,6 +473,7 @@ Below is an example script and output using the above
 #SBATCH --output=testpyenv.out
 
 source $HOME/.bashrc  # Necessary for commands to work: script doesn't source anything normally
+                      # (if your .bashrc starts with an interactive-only guard, source the file holding vunpack/vact instead, see the wiki page Customizing-your-bashrc)
 vunpack MY_ENV_NAME
 vact MY_ENV_NAME
 echo "Using python at $(which python)"
