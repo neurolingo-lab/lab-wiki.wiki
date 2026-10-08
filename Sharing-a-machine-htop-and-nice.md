@@ -106,7 +106,7 @@ See [[One-machine parallelism in Python|One‐machine-parallelism-in-Python]] fo
 
 ## 3. Be nice: lower your priority
 
-Every process has a **niceness**, from −20 (highest priority) to 19 (lowest); normal processes start at 0. `nice` starts a program with a higher niceness, `renice` changes it for a running process.
+Every process has a **niceness** ([nice(1)](https://man7.org/linux/man-pages/man1/nice.1.html), [renice(1)](https://man7.org/linux/man-pages/man1/renice.1.html)), from −20 (highest priority) to 19 (lowest); normal processes start at 0. `nice` starts a program with a higher niceness, `renice` changes it for a running process.
 
 How it works: when several processes want the same core, the Linux scheduler splits CPU time in proportion to a weight that depends on niceness. Each step costs about 10% of CPU relative to the others (a factor 1.25 per level, [kernel source](https://github.com/torvalds/linux/blob/master/kernel/sched/core.c)). Competing with a normal process, a nice-19 job gets about 1.5% of the core and a nice-10 job about 10% ([kernel docs](https://docs.kernel.org/scheduler/sched-nice-design.html)). When nobody else wants the core, the niced job still gets 100% of it.
 
@@ -144,7 +144,7 @@ Notes:
 
 - You can always make your own processes *nicer*; making them less nice again requires `sudo`. Don't do that.
 - `nice` affects CPU only, not memory. A nice job that eats 120 GB still blocks everyone.
-- `ionice` only has an effect with the BFQ (or old CFQ) disk scheduler; check with `cat /sys/block/*/queue/scheduler`. On NVMe drives (scheduler `none`) it is ignored, so plan big copies for quiet times instead.
+- `ionice` only has an effect with the `bfq` or `mq-deadline` disk schedulers ([kernel docs](https://docs.kernel.org/block/ioprio.html)); check with `cat /sys/block/*/queue/scheduler` (the active one is in brackets). With `none`, common on NVMe drives, it is ignored, so plan big copies for quiet times instead.
 
 ## 4. Talk to each other
 
@@ -163,6 +163,21 @@ These complement the workstation rules (storage, `sudo`, resources, fixing probl
 - [[Your .bashrc|Customizing-your-bashrc]]: set thread-limit defaults once
 - [[One-machine parallelism in Python|One‐machine-parallelism-in-Python]]: joblib, multiprocessing and when parallelism pays off
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: when the workstation isn't enough
+
+## Full documentation
+
+| Tool | Documentation |
+|---|---|
+| `htop` | [htop(1)](https://manpages.ubuntu.com/manpages/noble/man1/htop.1.html) (all keys and columns), [htop.dev](https://htop.dev/) |
+| `nice`, `renice` | [nice(1)](https://man7.org/linux/man-pages/man1/nice.1.html), [renice(1)](https://man7.org/linux/man-pages/man1/renice.1.html) |
+| `ionice` | [ionice(1)](https://man7.org/linux/man-pages/man1/ionice.1.html), [kernel: I/O priorities](https://docs.kernel.org/block/ioprio.html) |
+| Scheduler, autogroups | [sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html), [kernel: nice levels](https://docs.kernel.org/scheduler/sched-nice-design.html) |
+| `w`, `free`, `ps` | [w(1)](https://man7.org/linux/man-pages/man1/w.1.html), [free(1)](https://man7.org/linux/man-pages/man1/free.1.html), [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html) |
+| `df`, `du` | [df(1)](https://man7.org/linux/man-pages/man1/df.1.html), [du(1)](https://man7.org/linux/man-pages/man1/du.1.html) |
+| `nvidia-smi` | [nvidia-smi documentation](https://docs.nvidia.com/deploy/nvidia-smi/index.html) |
+| `systemd-run` | [systemd-run(1)](https://man7.org/linux/man-pages/man1/systemd-run.1.html) |
+| joblib, threadpoolctl | [joblib parallel](https://joblib.readthedocs.io/en/stable/parallel.html), [threadpoolctl](https://github.com/joblib/threadpoolctl) |
+| PyTorch threads | [torch.set_num_threads](https://docs.pytorch.org/docs/stable/generated/torch.set_num_threads.html) |
 
 ## References
 

@@ -156,6 +156,20 @@ or keep your dotfiles in a small private git repository and `git pull` on each m
 - [[Sharing the workstation: htop, nice|Sharing-a-machine-htop-and-nice]]: why the thread-limit defaults matter
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: the `labusage` function for checking the lab's cluster bill
 
+## Full documentation
+
+| Tool | Documentation |
+|---|---|
+| bash (everything) | [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html) |
+| Startup files | [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html) |
+| `PS1` prompt | [Controlling the Prompt](https://www.gnu.org/software/bash/manual/html_node/Controlling-the-Prompt.html) |
+| `HISTSIZE`, `HISTCONTROL`, ... | [Bash Variables](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html), [Bash History Facilities](https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html) |
+| `history-search-backward` (Up/Down) | [Commands For Manipulating The History](https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html) |
+| `alias` | [Aliases](https://www.gnu.org/software/bash/manual/html_node/Aliases.html) |
+| `shopt` (e.g. `histappend`) | [The Shopt Builtin](https://www.gnu.org/software/bash/manual/html_node/The-Shopt-Builtin.html) |
+| Functions | [Shell Functions](https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html) |
+| `uv` environment variables | [uv: environment variables](https://docs.astral.sh/uv/reference/environment/) |
+
 ## References
 
 - Bash manual, startup files: <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html>

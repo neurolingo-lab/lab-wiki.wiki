@@ -12,7 +12,7 @@ All three assume you can already `ssh neurolingo` / `ssh baobab` (see [[SSH and 
 
 ## 1. Terminal editors: nano and vim
 
-**nano** is the easiest: the shortcuts are written at the bottom of the screen (`^` means Ctrl).
+**nano** ([full manual](https://www.nano-editor.org/dist/latest/nano.html)) is the easiest: the shortcuts are written at the bottom of the screen (`^` means Ctrl).
 
 ```bash
 nano job.sh
@@ -21,7 +21,7 @@ nano job.sh
 # Ctrl+W         -> search
 ```
 
-**vim** is more powerful but has a learning curve. Survival kit:
+**vim** ([full documentation](https://vimhelp.org/), [user manual](https://vimhelp.org/usr_toc.txt.html)) is more powerful but has a learning curve. Survival kit:
 
 ```
 i        start typing (insert mode)
@@ -60,7 +60,7 @@ Why this is worth the extra step:
 
 Tips:
 
-- To `git pull` from GitHub on the remote machine, either add an SSH key on that machine to your GitHub account (`ssh-keygen` there, then paste `~/.ssh/id_ed25519.pub` in GitHub > Settings > SSH keys), or forward your laptop's key with `ForwardAgent yes` in the `Host` entry of your `~/.ssh/config`. On the shared workstation prefer a dedicated key: a forwarded agent can be used by anyone with root while you are connected, and everyone has `sudo` there.
+- To `git pull` from GitHub on the remote machine, either add an SSH key on that machine to your GitHub account (`ssh-keygen` there, then paste `~/.ssh/id_ed25519.pub` in GitHub > Settings > SSH keys, see [GitHub: connecting with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)), or forward your laptop's key with `ForwardAgent yes` in the `Host` entry of your `~/.ssh/config`. On the shared workstation prefer a dedicated key: a forwarded agent can be used by anyone with root while you are connected, and everyone has `sudo` there.
 - Never commit data or large outputs. Add them to `.gitignore`.
 - Small change you want to test before committing? That's what rsub is for.
 
@@ -108,9 +108,9 @@ Troubleshooting:
 
 ## Alternatives
 
-- **VS Code Remote-SSH** opens a whole remote folder in VS Code (file tree, terminal, debugger, Jupyter). Very comfortable on the workstation (VS Code setup: [[Getting started with Python|Getting-started-with-Python]]). Avoid leaving it attached to a cluster login node: its server process uses noticeable CPU and RAM on a machine shared by everyone.
+- **VS Code Remote-SSH** ([documentation](https://code.visualstudio.com/docs/remote/ssh)) opens a whole remote folder in VS Code (file tree, terminal, debugger, Jupyter). Very comfortable on the workstation (VS Code setup: [[Getting started with Python|Getting-started-with-Python]]). Avoid leaving it attached to a cluster login node: its server process uses noticeable CPU and RAM on a machine shared by everyone.
 - **OpenOnDemand** (all three clusters) gives JupyterLab and a remote desktop in your browser, running on a compute node: <https://doc.eresearch.unige.ch/hpc/how_to_use_openondemand>. See also [[The Unige clusters|Unige-Clusters]].
-- **sshfs** mounts a remote folder on your laptop. Convenient, but slow and fragile on unstable connections.
+- **sshfs** ([project page](https://github.com/libfuse/sshfs)) mounts a remote folder on your laptop. Convenient, but slow and fragile on unstable connections.
 
 ## See also
 
@@ -119,6 +119,19 @@ Troubleshooting:
 - [[Tips and tricks for coding in Python|Tips-and-Tricks-for-coding-in-Python]]: uv projects (`pyproject.toml`, `uv add`)
 - [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]: run what you pulled with `nice` and sensible thread limits
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: the same git + uv workflow inside SLURM job scripts
+
+## Full documentation
+
+| Tool | Documentation |
+|---|---|
+| `nano` | [GNU nano manual](https://www.nano-editor.org/dist/latest/nano.html) |
+| `vim` | [Vim help online](https://vimhelp.org/), [user manual](https://vimhelp.org/usr_toc.txt.html); built-in tutorial: run `vimtutor` |
+| `git` | [git reference](https://git-scm.com/docs): [git clone](https://git-scm.com/docs/git-clone), [git commit](https://git-scm.com/docs/git-commit), [git push](https://git-scm.com/docs/git-push), [git pull](https://git-scm.com/docs/git-pull); [Pro Git book](https://git-scm.com/book) |
+| GitHub SSH keys | [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) |
+| `uv sync`, `uv run` | [uv CLI reference](https://docs.astral.sh/uv/reference/cli/), [uv projects](https://docs.astral.sh/uv/concepts/projects/) |
+| `rsub` / RemoteSubl | [RemoteSubl](https://github.com/randy3k/RemoteSubl), [rmate (Python)](https://pypi.org/project/rmate/) |
+| VS Code Remote-SSH | [Remote development using SSH](https://code.visualstudio.com/docs/remote/ssh) |
+| `sshfs` | [sshfs](https://github.com/libfuse/sshfs) |
 
 ## References
 

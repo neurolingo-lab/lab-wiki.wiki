@@ -6,7 +6,7 @@ For workstation-specific details (IP, VPN, remote desktop) see [[Accessing the l
 
 ## SSH in one minute
 
-`ssh` opens an encrypted terminal on another machine:
+`ssh` ([manual](https://man.openbsd.org/ssh)) opens an encrypted terminal on another machine:
 
 ```bash
 ssh myuser@login1.baobab.hpc.unige.ch
@@ -25,7 +25,7 @@ Prefer `rsync` over `scp` for anything bigger than a few files: it skips files t
 
 ## Step 1: use keys instead of passwords
 
-Generate a key pair once per laptop (just press Enter to accept the defaults; a passphrase is recommended):
+Generate a key pair with `ssh-keygen` ([manual](https://man.openbsd.org/ssh-keygen)) once per laptop (just press Enter to accept the defaults; a passphrase is recommended):
 
 ```bash
 ssh-keygen -t ed25519
@@ -46,7 +46,7 @@ From now on you won't be asked for a password. Never share the private key (`~/.
 
 ## Step 2: give your machines short names
 
-Put this in `~/.ssh/config` on your laptop (create the file if needed):
+Put this in `~/.ssh/config` on your laptop (create the file if needed; every option is documented in [ssh_config(5)](https://man.openbsd.org/ssh_config)):
 
 ```
 Host baobab
@@ -78,7 +78,7 @@ Now `ssh baobab`, `ssh neurolingo`, `rsync ... neurolingo:...`, `scp`, `git` and
 
 ## mosh: SSH that survives sleep and bad Wi-Fi
 
-A normal SSH session dies when your laptop sleeps, you change networks, or the train goes into a tunnel. [mosh](https://mosh.org/) ("mobile shell") reconnects automatically and also echoes your typing instantly on slow connections.
+A normal SSH session dies when your laptop sleeps, you change networks, or the train goes into a tunnel. [mosh](https://mosh.org/) ("mobile shell", [manual](https://manpages.ubuntu.com/manpages/noble/man1/mosh.1.html)) reconnects automatically and also echoes your typing instantly on slow connections.
 
 ```bash
 mosh neurolingo          # uses your ~/.ssh/config for login, then switches to mosh
@@ -94,7 +94,7 @@ Requirements and caveats:
 
 ## screen: keep things running after you disconnect
 
-If you start a 6-hour analysis in a plain SSH session and your connection drops (or you close your laptop), the analysis is killed. Run it inside `screen` instead: the session lives on the remote machine, and you can detach from it and come back later from anywhere.
+If you start a 6-hour analysis in a plain SSH session and your connection drops (or you close your laptop), the analysis is killed. Run it inside `screen` ([GNU Screen manual](https://www.gnu.org/software/screen/manual/screen.html)) instead: the session lives on the remote machine, and you can detach from it and come back later from anywhere.
 
 ```bash
 screen -S preproc        # start a named session
@@ -130,6 +130,20 @@ mosh + screen is the comfortable combination for the workstation. On the cluster
 - [[Editing files remotely|Editing-files-remotely]]: nano/vim, git, rsub for Sublime Text
 - [[Sharing the workstation: htop, nice|Sharing-a-machine-htop-and-nice]]: check the machine before launching heavy work
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: long computations on the clusters
+
+## Full documentation
+
+| Tool | Documentation |
+|---|---|
+| `ssh` | [ssh(1)](https://man.openbsd.org/ssh) |
+| `~/.ssh/config` | [ssh_config(5)](https://man.openbsd.org/ssh_config): `ProxyJump`, `RemoteForward`, `ServerAliveInterval`, `AddKeysToAgent`, ... |
+| `ssh-keygen` | [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen) |
+| `ssh-copy-id` | [ssh-copy-id(1)](https://man.archlinux.org/man/ssh-copy-id.1) |
+| `scp` | [scp(1)](https://man.openbsd.org/scp) |
+| `rsync` | [rsync(1)](https://download.samba.org/pub/rsync/rsync.1) |
+| `mosh` | [mosh.org](https://mosh.org/), [mosh(1)](https://manpages.ubuntu.com/manpages/noble/man1/mosh.1.html) |
+| `screen` | [GNU Screen manual](https://www.gnu.org/software/screen/manual/screen.html) (key bindings: section *Default Key Bindings*) |
+| `tmux` | [tmux wiki](https://github.com/tmux/tmux/wiki), [tmux(1)](https://man.openbsd.org/tmux) |
 
 ## References
 

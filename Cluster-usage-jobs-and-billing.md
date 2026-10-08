@@ -22,6 +22,8 @@ Maintenance announcements are posted on the forum; if `ssh baobab` fails, check 
 
 ## Everyday commands
 
+Every Slurm command has a full manual page, linked in [Full documentation](#full-documentation) at the bottom of this page.
+
 ```bash
 sbatch job.sh                 # submit a batch job
 squeue -u $USER               # my queued and running jobs
@@ -210,6 +212,20 @@ Full options: `ug_slurm_usage_per_user -h`, and the [accounting documentation](h
 - [[SSH and mosh|SSH-and-mosh]]: connecting, SSH keys on my-account.unige.ch
 - [[Your .bashrc|Customizing-your-bashrc]]: where to put `labusage` and SLURM aliases
 - [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]: when the workstation is enough
+
+## Full documentation
+
+| Tool | Documentation |
+|---|---|
+| `sbatch` | [sbatch](https://slurm.schedmd.com/sbatch.html) (all `#SBATCH` options, `--array`, `--dependency`, `--export`) |
+| `squeue`, `scancel` | [squeue](https://slurm.schedmd.com/squeue.html), [scancel](https://slurm.schedmd.com/scancel.html) |
+| `sinfo`, `salloc` | [sinfo](https://slurm.schedmd.com/sinfo.html), [salloc](https://slurm.schedmd.com/salloc.html) |
+| `sacct` | [sacct](https://slurm.schedmd.com/sacct.html) (all `--format` fields: `MaxRSS`, `ReqMem`, `AllocTRES`, ...) |
+| `scontrol` | [scontrol](https://slurm.schedmd.com/scontrol.html) |
+| Job arrays | [Slurm job arrays](https://slurm.schedmd.com/job_array.html) |
+| `seff`, partitions, Unige specifics | [Unige Slurm doc](https://doc.eresearch.unige.ch/hpc/slurm) |
+| `ug_slurm_usage_per_user`, `ug_billing_synthesis` | [Unige accounting doc](https://doc.eresearch.unige.ch/hpc/accounting) (or run with `-h`) |
+| `uv` | [uv documentation](https://docs.astral.sh/uv/), [uv run](https://docs.astral.sh/uv/reference/cli/#uv-run) |
 
 ## References
 
