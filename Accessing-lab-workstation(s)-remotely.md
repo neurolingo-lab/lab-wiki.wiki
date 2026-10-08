@@ -2,7 +2,7 @@
 
 The lab has a common workstation now that we can use for heavier computational loads! Here we will discuss what the workstation is for, how to use access it, and some common rules for running tasks on the machine.
 
-**Contact Berk if you would like access so he can make you can account on the machine, and tell you the IP address for the machine. The IP is omitted in this documentation for security.**
+**Contact Theo if you would like access so he can make you can account on the machine, and tell you the IP address for the machine. The IP is omitted in this documentation for security.**
 
 In the future if additional machines are purchased they will likely be accessible the same way.
 
