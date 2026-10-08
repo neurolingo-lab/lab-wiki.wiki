@@ -118,7 +118,7 @@ export EDITOR=nano                     # used by git commit, crontab -e, etc. (o
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 ```
 
-See [[Sharing the workstation: htop, nice, and etiquette|Sharing-a-machine-htop-and-nice]] for why the thread limit matters.
+See [Sharing the workstation: htop, nice, and etiquette](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other) for why the thread limit matters.
 
 We use [uv](https://docs.astral.sh/uv/) to manage Python environments (see [[Getting started with Python|Getting-started-with-Python]]). Its installer may edit your shell profile to put `~/.local/bin` on your `PATH` ([uv installation doc](https://docs.astral.sh/uv/getting-started/installation/)); the `export PATH` line above does the same explicitly. uv's package cache (`~/.cache/uv`) can grow to many GB: run `uv cache prune` from time to time. Keep the cache on the same filesystem as your environments, otherwise uv has to copy files instead of linking them ([uv cache doc](https://docs.astral.sh/uv/concepts/cache/)).
 
@@ -152,8 +152,8 @@ or keep your dotfiles in a small private git repository and `git pull` on each m
 
 ## See also
 
-- [[SSH and mosh|SSH-and-mosh]]: connecting to the machines this `.bashrc` lives on
-- [[Sharing the workstation: htop, nice|Sharing-a-machine-htop-and-nice]]: why the thread-limit defaults matter
+- [[SSH, mosh and screen|SSH-mosh-and-screen]]: connecting to the machines this `.bashrc` lives on
+- [Sharing the workstation: htop, nice](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other): why the thread-limit defaults matter
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: the `labusage` function for checking the lab's cluster bill
 
 ## Full documentation

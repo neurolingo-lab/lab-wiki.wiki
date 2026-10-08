@@ -16,7 +16,7 @@ Practical companion to [[The Unige clusters|Unige-Clusters]] (what a cluster is,
 | HPC community forum (announcements, maintenance, help) | <https://hpc-community.unige.ch> |
 | OpenOnDemand (JupyterLab / desktop in the browser) | <https://doc.eresearch.unige.ch/hpc/how_to_use_openondemand> |
 
-How to connect (SSH keys, `~/.ssh/config` aliases used below): [[SSH and mosh|SSH-and-mosh]].
+How to connect (SSH keys, `~/.ssh/config` aliases used below): [[SSH, mosh and screen|SSH-mosh-and-screen]].
 
 Maintenance announcements are posted on the forum; if `ssh baobab` fails, check there before debugging your setup, and try `yggdrasil` or `bamboo` meanwhile.
 
@@ -209,9 +209,9 @@ Full options: `ug_slurm_usage_per_user -h`, and the [accounting documentation](h
 
 - [[The Unige clusters|Unige-Clusters]]: how the clusters work, software modules, Python environments, mounting the NASAC
 - [[Cluster parallelism in Python|Cluster-parallelism-in-Python]]: splitting one Python computation into array chunks
-- [[SSH and mosh|SSH-and-mosh]]: connecting, SSH keys on my-account.unige.ch
+- [[SSH, mosh and screen|SSH-mosh-and-screen]]: connecting, SSH keys on my-account.unige.ch
 - [[Your .bashrc|Customizing-your-bashrc]]: where to put `labusage` and SLURM aliases
-- [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]: when the workstation is enough
+- [Sharing the workstation](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other): when the workstation is enough
 
 ## Full documentation
 

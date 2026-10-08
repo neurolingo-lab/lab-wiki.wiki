@@ -141,4 +141,4 @@ Students have access to GitHub Pro for free. You can use a LLM agent inside VS C
 
 # Next steps: working on the lab machines
 
-Once Python runs on your laptop, see [[SSH and mosh|SSH-and-mosh]] to log into the lab workstation and the clusters, [[Editing files remotely|Editing-files-remotely]] to run your code there (git + uv), and [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]] for larger analyses.
+Once Python runs on your laptop, see [[SSH, mosh and screen|SSH-mosh-and-screen]] to log into the lab workstation and the clusters, [[Editing files remotely|Editing-files-remotely]] to run your code there (git + uv), and [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]] for larger analyses.

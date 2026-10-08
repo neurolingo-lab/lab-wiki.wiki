@@ -32,31 +32,37 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 [[Pipeline for preprocessing MEG data|MEG-data-preprocessing-pipeline]]
 
-## Working on remote machines
-
-[[SSH and mosh: logging into remote machines (keys, config, screen)|SSH-and-mosh]]
-
-[[Your .bashrc: make every terminal work for you|Customizing-your-bashrc]]
-
-[[Editing files remotely: nano/vim, git, rsub for Sublime Text|Editing-files-remotely]]
-
-[[Sharing the workstation: htop, nice, and talking to each other|Sharing-a-machine-htop-and-nice]]
-
 ## Computing resources
+
+### Lab workstation
 
 [[Connecting to the lab workstation|Connecting-to-the-shared-compute-workstation]]
 
-[[Accessing the lab workstation remotely (VPN, jump host, remote desktop, NAS)|Accessing-lab-workstation(s)-remotely]]
+[[Accessing the lab workstation remotely (VPN, jump host, remote desktop, NAS) and rules for using it|Accessing-lab-workstation(s)-remotely]]
+
+[Sharing the workstation: htop, nice, and talking to each other](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other)
+
+### Storage and parallelism
 
 [[Data storage and backups|Data-storage-and-backups]]
 
 [[Parallelizing your code for running on a single computer|One‐machine-parallelism-in-Python]]
+
+### Unige clusters
 
 [[The Unige clusters and how to use them|Unige-Clusters]]
 
 [[Parallelizing your code for the cluster|Cluster-parallelism-in-Python]]
 
 [[Cluster usage: running many jobs from bash, and billing|Cluster-usage-jobs-and-billing]]
+
+## Tips and tricks when working on remote machines (lab workstation, cluster)
+
+[[SSH, mosh and screen: logging in, SSH keys, keeping jobs alive|SSH-mosh-and-screen]]
+
+[[Your .bashrc: make every terminal work for you|Customizing-your-bashrc]]
+
+[[Editing files remotely: nano/vim, git, rsub for Sublime Text|Editing-files-remotely]]
 
 ## Literature and Knowledge
 

@@ -1,4 +1,4 @@
-# SSH and mosh: logging into remote machines
+# SSH, mosh and screen: logging into remote machines
 
 Everything we run on the lab workstation or the Unige clusters starts with a terminal on a remote machine. This page covers the 20% of SSH that you will use 95% of the time, plus `mosh` for connections that survive Wi-Fi drops, and `screen` for jobs that survive you closing your laptop.
 
@@ -108,7 +108,7 @@ screen -ls               # list your sessions
 screen -r preproc        # get back to it
 ```
 
-For long jobs on the shared workstation, run `echo 19 > /proc/self/autogroup` first in that window, see [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]. Inside a session: `Ctrl+a` then `Esc` lets you scroll back through the output (arrows / PgUp, `Esc` to leave), and typing `exit` ends the session for good. If `screen` is missing on a machine: `sudo apt install screen` on the workstation.
+For long jobs on the shared workstation, run `echo 19 > /proc/self/autogroup` first in that window, see [Sharing the workstation](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other). Inside a session: `Ctrl+a` then `Esc` lets you scroll back through the output (arrows / PgUp, `Esc` to leave), and typing `exit` ends the session for good. If `screen` is missing on a machine: `sudo apt install screen` on the workstation.
 
 Some people prefer [`tmux`](https://github.com/tmux/tmux/wiki): it does the same job (detachable sessions) with split panes and a different set of shortcuts (`tmux new -s name`, `Ctrl+b d`, `tmux attach -t name`). Use whichever you like.
 
@@ -128,7 +128,7 @@ mosh + screen is the comfortable combination for the workstation. On the cluster
 
 - [[Your .bashrc|Customizing-your-bashrc]]: make every terminal on these machines start the way you like
 - [[Editing files remotely|Editing-files-remotely]]: nano/vim, git, rsub for Sublime Text
-- [[Sharing the workstation: htop, nice|Sharing-a-machine-htop-and-nice]]: check the machine before launching heavy work
+- [Sharing the workstation: htop, nice](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other): check the machine before launching heavy work
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: long computations on the clusters
 
 ## Full documentation

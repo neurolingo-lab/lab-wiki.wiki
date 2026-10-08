@@ -107,7 +107,7 @@ Pre-compilation is a difficult process, and requires understanding on a lower le
 
 So it's come to this: You need to split your code up, whether because it cannot be easily vectorized or is just too heavy to run alone, to run in parallel on many CPUs on your machine. The good news is: splitting across cores is easy! 
 
-A good preparation to this step is to run your code and look at the task manager/activity monitor/`htop` output for your machine. What does the CPU utilization look like? Is it a single core at 100% all of the time? Or is it a sawtooth function of 100% --> 5% --> 100%? Or possibly, is it already using all the cores, all the time? (How to read `htop`, and how not to take over the shared workstation: [[Sharing the workstation|Sharing-a-machine-htop-and-nice]].)
+A good preparation to this step is to run your code and look at the task manager/activity monitor/`htop` output for your machine. What does the CPU utilization look like? Is it a single core at 100% all of the time? Or is it a sawtooth function of 100% --> 5% --> 100%? Or possibly, is it already using all the cores, all the time? (How to read `htop`, and how not to take over the shared workstation: [Sharing the workstation](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other).)
 
 In the first two cases using CPU parallelization will yield a speed up. In the latter case, you're honestly at a point where you need to skip this step and go straight to multi-machine computation (clusters, cloud compute, etc).
 

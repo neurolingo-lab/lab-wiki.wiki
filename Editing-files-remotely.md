@@ -8,7 +8,7 @@ Your code runs on the workstation or the cluster, but you want to write it comfo
 | git: edit locally, push, pull remotely | Your analysis code (always) | A repo on GitHub |
 | `rsub`: open a remote file in your local Sublime Text | Editing in a real editor without syncing | 5 minutes, once |
 
-All three assume you can already `ssh neurolingo` / `ssh baobab` (see [[SSH and mosh|SSH-and-mosh]]).
+All three assume you can already `ssh neurolingo` / `ssh baobab` (see [[SSH, mosh and screen|SSH-mosh-and-screen]]).
 
 ## 1. Terminal editors: nano and vim
 
@@ -114,10 +114,10 @@ Troubleshooting:
 
 ## See also
 
-- [[SSH and mosh|SSH-and-mosh]]: the `~/.ssh/config` aliases (`neurolingo`, `baobab`) used above
+- [[SSH, mosh and screen|SSH-mosh-and-screen]]: the `~/.ssh/config` aliases (`neurolingo`, `baobab`) used above
 - [[Your .bashrc|Customizing-your-bashrc]]: where `EDITOR`, `RMATE_PORT` and aliases live
 - [[Tips and tricks for coding in Python|Tips-and-Tricks-for-coding-in-Python]]: uv projects (`pyproject.toml`, `uv add`)
-- [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]: run what you pulled with `nice` and sensible thread limits
+- [Sharing the workstation](https://github.com/neurolingo-lab/lab-wiki/wiki/Accessing-lab-workstation(s)-remotely#sharing-the-workstation-htop-nice-and-talking-to-each-other): run what you pulled with `nice` and sensible thread limits
 - [[Cluster usage: jobs and billing|Cluster-usage-jobs-and-billing]]: the same git + uv workflow inside SLURM job scripts
 
 ## Full documentation
