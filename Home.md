@@ -34,7 +34,7 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 ## Working on remote machines
 
-[[SSH and mosh: logging into remote machines (keys, config, tmux)|SSH-and-mosh]]
+[[SSH and mosh: logging into remote machines (keys, config, screen)|SSH-and-mosh]]
 
 [[Your .bashrc: make every terminal work for you|Customizing-your-bashrc]]
 

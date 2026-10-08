@@ -4,7 +4,7 @@ We have one machine, with the hostname `neurolingo-workstation`, which is availa
 
 The workstation is accessible via SSH for terminal-based sessions and via RDP (Remote Desktop Protocol) for GUI desktop sessions. It is not visible from outside the Unige network, and as such you will need to have the Uni VPN turned on to be able to access it.
 
-See also: [[SSH and mosh|SSH-and-mosh]] (SSH keys, config, `tmux`), [[Sharing the workstation: htop, nice, and talking to each other|Sharing-a-machine-htop-and-nice]] (be a good neighbour on a shared machine), and [[Accessing the lab workstation remotely|Accessing-lab-workstation(s)-remotely]] (jump host via the clusters, remote desktop from outside campus, mounting the NAS).
+See also: [[SSH and mosh|SSH-and-mosh]] (SSH keys, config, `screen`), [[Sharing the workstation: htop, nice, and talking to each other|Sharing-a-machine-htop-and-nice]] (be a good neighbour on a shared machine), and [[Accessing the lab workstation remotely|Accessing-lab-workstation(s)-remotely]] (jump host via the clusters, remote desktop from outside campus, mounting the NAS).
 
 ## Connecting via SSH
 

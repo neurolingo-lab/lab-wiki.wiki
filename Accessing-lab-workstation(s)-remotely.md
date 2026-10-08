@@ -32,7 +32,7 @@ Respecting these rules will reduce 90%+ of the problems we will have with the ma
 
 ## Connecting via SSH (terminal access, data transfer)
 
-> New to SSH? [[SSH and mosh|SSH-and-mosh]] covers keys, the `~/.ssh/config` file, `rsync`, `tmux` and `mosh`. To edit code on the workstation from your laptop, see [[Editing files remotely|Editing-files-remotely]].
+> New to SSH? [[SSH and mosh|SSH-and-mosh]] covers keys, the `~/.ssh/config` file, `rsync`, `screen` and `mosh`. To edit code on the workstation from your laptop, see [[Editing files remotely|Editing-files-remotely]].
 
 ### Requirements
 

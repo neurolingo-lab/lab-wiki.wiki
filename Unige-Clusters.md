@@ -13,7 +13,7 @@
     - [How to run jobs on the cluster with job scripts](#how-to-run-jobs-on-the-cluster-with-job-scripts)
     - [How to run jobs on the cluster with interactive terminal sessions](#how-to-run-jobs-on-the-cluster-with-interactive-terminal-sessions)
     - [Remote desktop access on the cluster](#remote-desktop-access-on-the-cluster)
-    - [OpenOnDemand (Jupyter notebooks and VS Code)](#openondemand-jupyter-notebooks-and-vs-code)
+    - [OpenOnDemand (Jupyter notebooks, VS Code, Remote Desktop)](#openondemand-jupyter-notebooks-vs-code-remote-desktop)
   - [Software on the cluster](#software-on-the-cluster)
     - [Python environments in the cluster](#python-environments-in-the-cluster)
       - [`virtualenv`](#virtualenv)

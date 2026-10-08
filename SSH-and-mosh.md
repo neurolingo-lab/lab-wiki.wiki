@@ -1,6 +1,6 @@
 # SSH and mosh: logging into remote machines
 
-Everything we run on the lab workstation or the Unige clusters starts with a terminal on a remote machine. This page covers the 20% of SSH that you will use 95% of the time, plus `mosh` for connections that survive Wi-Fi drops, and `tmux` for jobs that survive you closing your laptop.
+Everything we run on the lab workstation or the Unige clusters starts with a terminal on a remote machine. This page covers the 20% of SSH that you will use 95% of the time, plus `mosh` for connections that survive Wi-Fi drops, and `screen` for jobs that survive you closing your laptop.
 
 For workstation-specific details (IP, VPN, remote desktop) see [[Accessing the lab workstation remotely|Accessing-lab-workstation(s)-remotely]]. For the clusters, see [[The Unige clusters|Unige-Clusters]].
 
@@ -90,25 +90,29 @@ Requirements and caveats:
 - After the initial SSH login, mosh talks over UDP (first free port in 60001–60999, [mosh.org](https://mosh.org/)). This works on the Unige network/VPN, but **mosh cannot go through `ProxyJump`**: off-campus without VPN, use plain SSH.
 - **Workstation only**: the cluster login nodes' firewall blocks incoming connections other than SSH ([Unige HPC doc](https://doc.eresearch.unige.ch/hpc/access_the_hpc_clusters)), so mosh won't connect there.
 - mosh does not forward ports, so it can't be used for [[rsub|Editing-files-remotely]].
-- mosh keeps your *connection* alive, not your *programs* when you close the session. For that, use `tmux`.
+- mosh keeps your *connection* alive, not your *programs* when you close the session. For that, use `screen`.
 
-## tmux: keep things running after you disconnect
+## screen: keep things running after you disconnect
 
-If you start a 6-hour analysis in a plain SSH session and your connection drops, the analysis is killed. Run it inside `tmux` instead:
+If you start a 6-hour analysis in a plain SSH session and your connection drops (or you close your laptop), the analysis is killed. Run it inside `screen` instead: the session lives on the remote machine, and you can detach from it and come back later from anywhere.
 
 ```bash
-tmux new -s preproc      # start a named session
+screen -S preproc        # start a named session
 python run_preproc.py    # start your work
-# press Ctrl+b, then d   -> detach; the session keeps running on the remote machine
+# press Ctrl+a, then d   -> detach; the session keeps running on the remote machine
 exit                     # you can now log out safely
 
 # later, from anywhere:
 ssh neurolingo
-tmux ls                  # list your sessions
-tmux attach -t preproc   # get back to it
+screen -ls               # list your sessions
+screen -r preproc        # get back to it
 ```
 
-mosh + tmux is the comfortable combination for the workstation. On the clusters, long computations should go through `sbatch` rather than tmux, see [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]].
+For long jobs on the shared workstation, run `echo 19 > /proc/self/autogroup` first in that window, see [[Sharing the workstation|Sharing-a-machine-htop-and-nice]]. Inside a session: `Ctrl+a` then `Esc` lets you scroll back through the output (arrows / PgUp, `Esc` to leave), and typing `exit` ends the session for good. If `screen` is missing on a machine: `sudo apt install screen` on the workstation.
+
+Some people prefer [`tmux`](https://github.com/tmux/tmux/wiki): it does the same job (detachable sessions) with split panes and a different set of shortcuts (`tmux new -s name`, `Ctrl+b d`, `tmux attach -t name`). Use whichever you like.
+
+mosh + screen is the comfortable combination for the workstation. On the clusters, long computations should go through `sbatch` rather than screen, see [[Cluster usage: running many jobs and billing|Cluster-usage-jobs-and-billing]].
 
 ## Troubleshooting
 
@@ -132,4 +136,5 @@ mosh + tmux is the comfortable combination for the workstation. On the clusters,
 - Unige HPC doc, access and SSH keys: <https://doc.eresearch.unige.ch/hpc/access_the_hpc_clusters>
 - Unige HPC tutorial, SSH tunnelling and SOCKS proxy: <https://hpc-community.unige.ch/t/tutorial-ssh-tunneling-and-socks-proxy/1795>
 - mosh: <https://mosh.org/>
-- tmux cheat sheet: <https://tmuxcheatsheet.com/>
+- GNU screen manual: <https://www.gnu.org/software/screen/manual/screen.html>
+- tmux (alternative to screen): <https://github.com/tmux/tmux/wiki>, cheat sheet <https://tmuxcheatsheet.com/>
