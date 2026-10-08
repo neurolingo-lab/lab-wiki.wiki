@@ -56,7 +56,7 @@ The pipe character `|` separated the displayed link text on the left and the nam
 
 [[Cluster usage: running many jobs from bash, and billing|Cluster-usage-jobs-and-billing]]
 
-## Tips and tricks when working on remote machines (lab workstation, cluster)
+### Tips and tricks when working on remote machines (lab workstation, cluster)
 
 [[SSH, mosh and screen: logging in, SSH keys, keeping jobs alive|SSH-mosh-and-screen]]
 
