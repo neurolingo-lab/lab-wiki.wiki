@@ -28,10 +28,10 @@ raw_sss = mne.preprocessing.maxwell_filter(raw_check, cross_talk=ct, calibration
 raw_sss.info["bads"] = bads # write bad channel information to SSS data, otherwise the info is lost
 raw_sss.plot() # remove big movement by visual inspection
 ```
-Optional, untested: you can also use the empty room recording at this stage to remove more noise. 
-Prepare Empty Room Data: Use maxwell_filter_prepare_emptyroom(raw_er, raw) to inject necessary metadata (like bad channels and head coordinate frames) from the experimental data into the empty room recording.
-Compute Projections: Generate spatial signal processing (SSP) projections from the prepared empty room data using mne.compute_proj_raw(raw_er, n_grad=3, n_mag=3, meg="combined").
-Then add these projection to the mne.preprocessing.maxwell_filter with the extended_proj argument. Please test it and confirm whether that helps or not! 
+Optional, untested: you can also use the empty room recording at this stage to remove more noise.  
+Prepare Empty Room Data: Use maxwell_filter_prepare_emptyroom(raw_er, raw) to inject necessary metadata (like bad channels and head coordinate frames) from the experimental data into the empty room recording.  
+Compute Projections: Generate spatial signal processing (SSP) projections from the prepared empty room data using mne.compute_proj_raw(raw_er, n_grad=3, n_mag=3, meg="combined").  
+Then add these projection to the mne.preprocessing.maxwell_filter with the extended_proj argument. Please test it and confirm whether that helps or not (and the influence of n_mag and n_grad parameters)!   
 4.	Bandpass filter to a frequency range that suits your need. I use 0.1 to 40Hz. I additionally plot the filtered signal in both time and spectral domain for sanity check, as well as to compare with results after ICA. PSD and topography from one participant is shown here.
 ```python
 meg_picks = mne.pick_types(raw_sss.info, meg=True)
